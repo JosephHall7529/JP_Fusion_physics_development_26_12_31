@@ -1,0 +1,1 @@
+window.thermalExample={"source":"Independent NumPy reference; not Julia output","R0":3.0,"a":1.0,"B0":1.0,"r0":0.5,"q_safety":1.5,"speed":0.018,"N":384,"seed":2027,"edges":[0.0,0.5,1.0,2.0,4.0,null],"cases":[]};

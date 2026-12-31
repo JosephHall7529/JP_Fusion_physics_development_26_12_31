@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal particle transport laboratory</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7f8;--ink:#14354b;--muted:#586c79;--line:#d6e0e5;--teal:#007f83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1300px;padding:24px;margin:auto}a{color:#09688e}h1{font-size:clamp(1.7rem,3vw,2.4rem);margin:.4rem 0}h2{font-size:1.04rem;margin:0 0 .4rem}p{margin:.4rem 0}.muted{color:var(--muted);font-size:.87rem}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0}
+label{display:block;font-weight:650}input[type=range],select{width:100%;accent-color:var(--teal)}select,button,input[type=file]{font:inherit}select,button{padding:7px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink)}button{cursor:pointer}canvas{width:100%;height:auto;display:block;background:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stat{padding:12px;background:white;border:1px solid var(--line);border-radius:10px}.stat b{font-size:1.25rem;display:block;font-variant-numeric:tabular-nums}.warning{border-left:4px solid #b47709;padding:10px 14px;background:#fff8e6}ul{margin:4px 0;padding-left:22px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.86rem}
+@media(max-width:700px){main{padding:12px}.grid,.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<a href="../../index.HTML">← Fusion physics textbook</a> · <a href="ensemble_transport.html">Monoenergetic laboratory</a>
+<h1>From a Maxwellian to energy-resolved transport</h1>
+<p>Particles with different kinetic energies share the same tokamak magnetic field, but have different orbit widths and deflection frequencies. Color identifies the same energy group in both views.</p>
+<div class="card"><label for="load">Load Julia thermal_ensemble.json</label><input id="load" type="file" accept=".json,application/json"> <button id="reset">Restore reference run</button><p id="source" class="muted"></p><p id="meta" class="muted"></p><p id="loadError" role="alert"></p></div>
+<div class="controls">
+<div class="card"><label for="case">Reference collisionality at v = v<sub>th</sub></label><select id="case"></select><p class="muted" id="regime"></p><p class="muted">ν*=1: nominal bounce/detrapping transition at thermal speed, not for all particles.</p></div>
+<div class="card"><label for="time">Trajectory time <span id="timeLabel"></span></label><input id="time" type="range" min="0" step="1"><button id="play">Play</button><p class="muted">τ<sub>b,th</sub> = qR/(v<sub>th</sub>√ε), inverse bounce-frequency scale.</p></div>
+<div class="card"><label for="angle">Toroidal view angle</label><input id="angle" type="range" min="0" max="360" value="35" step="1"><p class="muted">0°–360° is a complete view rotation only.</p><label for="group">Display energy band</label><select id="group"></select></div>
+</div>
+<div class="grid"><div class="card"><h2>3D tokamak · sampled guiding centres</h2><canvas id="torus" width="600" height="340" aria-label="Projected torus with thermal particle trajectories"></canvas></div>
+<div class="card"><h2>Unwrapped tokamak · R₀φ versus Z</h2><canvas id="linear" width="600" height="340" aria-label="Straightened torus with identical particles"></canvas><p class="muted">Seam at 0/2π. Lines stop at the seam.</p></div></div>
+<div id="legend" class="legend"></div>
+<div class="grid"><div class="card"><h2>Particle share and stored energy share</h2><canvas id="distribution" width="600" height="340" aria-label="Shares of particles and kinetic energy by band"></canvas><p class="muted">Teal: fraction of particles. Amber: fraction of energy. A Maxwellian has ⟨E/kT⟩=1.5 and ⟨(E/kT)²⟩=3.75.</p></div>
+<div class="card"><h2>Energy-dependent scattering</h2><canvas id="rates" width="600" height="340" aria-label="Minimum mean and maximum scattering rate per bin"></canvas><p class="muted">Mean rate and observed range in each energy bin, on a log₁₀(ν/νth) axis; zero-frequency controls are shown at zero on a separate linear scale. In the high-speed limit ν<sub>D</sub> scales as v⁻³; at low speed v⁻². Constant-frequency control uses the same ν at v<sub>th</sub>.</p></div></div>
+<div class="card"><h2>Fit window</h2><div class="controls"><div><label for="start">Start <span id="startLabel"></span></label><input id="start" type="range" min="0" step="1"></div><div><label for="end">End <span id="endLabel"></span></label><input id="end" type="range" min="0" step="1"></div><div class="muted">Default: final half of common pre-boundary history. At least six samples for split-window checks. Change the window to see how the inferred coefficients change.</div></div></div>
+<div class="grid"><div class="card"><h2>Centered radial variance by energy</h2><canvas id="moments" width="600" height="340" aria-label="Radial variances across energy groups"></canvas><p class="muted">Shaded region: fit interval. Dashed lines: fitted slopes. Timescale flags use slowest speed and lowest scattering rate in each bin.</p></div><div class="card"><h2>Conditional radial diffusion D(E)</h2><canvas id="diffusion" width="600" height="340" aria-label="Radial diffusion by energy band"></canvas><p class="muted">Signed finite-time slopes; ±1 independent-batch SE. Orange outer ring: screening warning. Negative values are retained.</p></div></div>
+<div class="stats" id="stats"></div><div class="warning" id="warn"></div>
+<div class="card scroll"><h2>Energy-resolved measurements</h2><table><thead><tr><th>E/kT</th><th>N</th><th>Particle %</th><th>Energy %</th><th>D</th><th>SE</th><th>V</th><th>Diagnostic</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">L₀ = ⟨D(E)⟩, L₁ = ⟨(E/kT)D(E)⟩, L₂ = ⟨(E/kT)²D(E)⟩, using conditional bin fits. D<sub>E</sub> = L₁/⟨E/kT⟩. L₁−1.5L₀ and L₂−1.5L₁ describe candidate density and kinetic-energy flux responses to a temperature gradient in a diffusion-only local closure, not validated heat flux or confinement.</p>
+<p><a href="../../src/ThermalEnsemble.jl">Julia model</a> · <a href="../../scripts/simulations/05_thermal_ensemble.jl">Run thermal ensemble</a> · <a href="../../scripts/verification/reference_thermal.py">Independent reference</a> · <a href="../../notes/thermal_ensemble_methodology.md">Derivation and references</a></p>
+</main><script src="thermal_example.js"></script><script src="thermal_case_0.js"></script><script src="thermal_case_1.js"></script><script src="thermal_case_2.js"></script><script src="thermal_case_3.js"></script><script src="ensemble_analysis.js"></script><script src="thermal_analysis.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), A=window.thermalAnalysis;
+const colors=["#2474ac","#007f83","#b28a15","#db6d2d","#b5356f"];
+let data=window.thermalExample,timer=null;
+const fmt=x=>x==null||!Number.isFinite(x)?"—":Math.abs(x)>0&&(Math.abs(x)<.01||Math.abs(x)>9999)?x.toExponential(3):x.toFixed(3);
+const bin=g=>g.hi==null?g.lo+"+":g.lo+"–"+g.hi;
+const current=()=>data.cases[+$("case").value||0];
+function stop(){if(timer)clearInterval(timer);timer=null;$("play").textContent="Play"}
+function validate(d){
+ if(!d||!d.cases?.length||![d.R0,d.a,d.r0,d.speed,d.q_safety,d.N].every(v=>Number.isFinite(v)&&v>0)||!(d.r0<d.a&&d.a<d.R0))throw Error("Invalid geometry or dataset.");
+ for(const c of d.cases){const n=c.t?.length;
+  if(!n||!c.t.every((v,i)=>Number.isFinite(v)&&(!i||v>c.t[i-1]))||!Array.isArray(c.groups)||!c.groups.length||!Array.isArray(c.tracks)||c.tracks.length!==n||!Array.isArray(c.track_energy)||!Number.isFinite(c.energy_error)||!Number.isFinite(c.nu_th))throw Error("Malformed thermal case.");
+  if(!c.tracks.every(frame=>Array.isArray(frame)&&frame.length===c.track_energy.length&&frame.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))))throw Error("Invalid trajectories.");
+  for(const g of c.groups){if(![g.N,g.fraction,g.energy_fraction,g.mean_x,g.mean_x2,g.speed,g.speed_min,g.speed_max,g.nu,g.nu_min,g.nu_max].every(Number.isFinite)||![g.mean_dr,g.msd].every(a=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite))||!(g.variance===null||(g.variance?.length===n&&g.variance.every(Number.isFinite)))||!Array.isArray(g.batch_variance)||!g.batch_variance.every(a=>a.length===n&&a.every(Number.isFinite)))throw Error("Malformed group moments.");}
+ }
+}
+function install(d){validate(d);stop();data=d;$("source").textContent=d.source||"Loaded simulation";
+ $("meta").textContent="N = "+d.N+" · R₀/a = "+fmt(d.R0/d.a)+" · r₀/a = "+fmt(d.r0/d.a)+" · q = "+fmt(d.q_safety)+" · vth = "+fmt(d.speed)+" (normalized) · seed "+d.seed;
+ $("case").replaceChildren(...d.cases.map((c,i)=>new Option("ν* = "+c.nu_star+" · "+c.model,i)));$("case").value="0";changeCase();
+}
+function changeCase(){stop();const c=current(),k=c.t.length-1;
+ for(const id of ["time","start","end"])$(id).max=k;
+ $("time").value=k;$("start").value=Math.floor(k/2);$("end").value=k;
+ $("group").replaceChildren(new Option("All bands","all"),...c.groups.map((g,i)=>new Option(bin(g)+" kT",i)));$("group").value="all";
+ $("regime").textContent="νth = "+fmt(c.nu_th)+"; mean E/kT = "+fmt(c.mean_x)+"; max substeps = "+c.max_substeps+".";
+ $("legend").replaceChildren(...c.groups.map((g,i)=>{const a=document.createElement("span");a.textContent="● "+bin(g)+" kT";a.style.color=colors[i%colors.length];return a}));draw();
+}
+function ctx(id){const c=$(id);const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);g.font="13px system-ui";return g}
+function path(g,p,col,w=1){if(!p.length)return;g.beginPath();g.strokeStyle=col;g.lineWidth=w;let prev=false;for(const q of p){if(!q){prev=false;continue}prev?g.lineTo(...q):g.moveTo(...q);prev=true}g.stroke()}
+function point(g,p,col,r=3){g.beginPath();g.fillStyle=col;g.arc(...p,r,0,Math.PI*2);g.fill()}
+function renderTraj(c,k){
+ const R=data.R0,a=data.a,ang=+$("angle").value*Math.PI/180;
+ const project=p=>{const X=p[0]*Math.cos(ang)-p[1]*Math.sin(ang),Y=p[0]*Math.sin(ang)+p[1]*Math.cos(ang);const sc=215/(R+a);return [300+sc*X,170+sc*(.48*Y-.87*p[2])]};
+ const tor=(th,ph)=>[(R+a*Math.cos(th))*Math.cos(ph),(R+a*Math.cos(th))*Math.sin(ph),a*Math.sin(th)];
+ const g=ctx("torus"),l=ctx("linear"),twopi=2*Math.PI;
+ for(let j=0;j<12;j++){const th=j*twopi/12;path(g,Array.from({length:101},(_,i)=>project(tor(th,i*twopi/100))),"#d4dee3")}
+ for(let j=0;j<24;j++){const ph=j*twopi/24;path(g,Array.from({length:51},(_,i)=>project(tor(i*twopi/50,ph))),"#e0e7eb")}
+ const unwrap=p=>[55+510*((Math.atan2(p[1],p[0])+twopi)%twopi)/twopi,165-125*p[2]/a];
+ l.strokeStyle="#b9c9d1";l.strokeRect(55,40,510,250);path(l,[[55,165],[565,165]],"#b9c9d1");l.fillStyle="#516b79";l.fillText("0",50,313);l.fillText("2πR₀",527,313);l.fillText("Z = +a",4,45);l.fillText("−a",20,290);
+ const tail=Math.max(0,k-35);
+ for(let j=0;j<(c.tracks[k]?.length||0);j++){
+  const x=c.track_energy[j],i=c.groups.findIndex(g=>x>=g.lo&&(g.hi===null||x<g.hi));
+  if(i<0||($("group").value!=="all"&&+$("group").value!==i))continue;
+  const p=c.tracks.slice(tail,k+1).map(frame=>frame[j]), col=colors[i%colors.length];
+  path(g,p.map(project),col,1.4);point(g,project(p.at(-1)),col,3.8);
+  const up=p.map(unwrap),broken=[];for(let i=0;i<up.length;i++){if(i&&Math.abs(up[i][0]-up[i-1][0])>255)broken.push(null);broken.push(up[i])}
+  path(l,broken,col,1.4);point(l,up.at(-1),col,3.8);
+ }
+}
+function axes(g,xmin,xmax,ymin,ymax,xlabel,ylabel){
+ const L=77,T=24,W=490,H=260;const X=x=>L+(x-xmin)/(xmax-xmin||1)*W,Y=y=>T+H-(y-ymin)/(ymax-ymin||1)*H;
+ for(let i=0;i<=4;i++){const y=ymin+(ymax-ymin)*i/4;path(g,[[L,Y(y)],[L+W,Y(y)]],"#e1e8ec");g.fillStyle="#526876";g.textAlign="right";g.fillText(fmt(y),L-7,Y(y)+4)}
+ path(g,[[L,T],[L,T+H],[L+W,T+H]],"#6f8490");g.textAlign="center";g.fillText(xlabel,L+W/2,331);g.textAlign="left";g.fillText(ylabel,L,15);return {X,Y,L,T,W,H};
+}
+function ticks(g,z,groups){groups.forEach((v,i)=>{g.textAlign="center";g.fillStyle="#526876";g.fillText(bin(v),z.X(i),303)})}
+function draw(){
+ const c=current(),s=+$("start").value,e=+$("end").value,k=+$("time").value;
+ $("timeLabel").textContent=fmt(c.t[k]);$("startLabel").textContent=fmt(c.t[s]);$("endLabel").textContent=fmt(c.t[e]);
+ renderTraj(c,k);const {groups,moments:m}=A.analyze(data,c,c.t[s],c.t[e]),n=groups.length;
+ const g=ctx("distribution"),pmax=Math.max(.01,...groups.flatMap(v=>[v.fraction,v.energy_fraction]))*1.1,z=axes(g,-.5,n-.5,0,pmax,"E/kT (bin)","fraction");
+ groups.forEach((v,i)=>{const w=z.W/n*.23;g.fillStyle="#007f83";g.fillRect(z.X(i)-w,z.Y(v.fraction),w,z.Y(0)-z.Y(v.fraction));g.fillStyle="#d27811";g.fillRect(z.X(i),z.Y(v.energy_fraction),w,z.Y(0)-z.Y(v.energy_fraction))});ticks(g,z,groups);
+ const h=ctx("rates"),scale=c.nu_th>0?v=>Math.log10(Math.max(v/c.nu_th,1e-300)):v=>v;
+ const rateMin=Math.min(0,...groups.map(g=>scale(g.nu_min))),rateMax=Math.max(0,...groups.map(g=>scale(g.nu_max))),ratePad=Math.max(.15,.1*(rateMax-rateMin));
+ const r=axes(h,-.5,n-.5,rateMin-ratePad,rateMax+ratePad,"E/kT (bin)",c.nu_th>0?"log₁₀(ν/νth)":"ν = 0");
+ path(h,[[r.X(-.5),r.Y(0)],[r.X(n-.5),r.Y(0)]],"#a4b8c0");
+ groups.forEach((v,i)=>{const x=r.X(i),u=r.Y(scale(v.nu_max)),d=r.Y(scale(v.nu_min));path(h,[[x-5,u],[x+5,u],null,[x,u],[x,d],null,[x-5,d],[x+5,d]],colors[i%colors.length],1.7);point(h,[x,r.Y(scale(v.nu))],colors[i%colors.length],5)});ticks(h,r,groups);
+ const sel=$("group").value;
+ const v=ctx("moments"),visible=groups.filter((_,i)=>sel==="all"||i===+sel);
+ const fitYs=visible.flatMap(g=>g.fit?[g.fit.intercept+2*g.fit.D*g.fit.start,g.fit.intercept+2*g.fit.D*g.fit.end]:[]);
+ const ymax=Math.max(1e-12,...visible.flatMap(g=>g.variance||[]),...fitYs),mm=axes(v,0,c.t.at(-1)||1,Math.min(0,...fitYs),ymax*1.08,"time (normalized)","variance Δr²");
+ v.fillStyle="#eef7f4";v.fillRect(mm.X(c.t[s]),mm.T,Math.max(0,mm.X(c.t[e])-mm.X(c.t[s])),mm.H);
+ for(let i=0;i<=4;i++){v.textAlign="center";v.fillStyle="#526876";v.fillText(fmt(c.t.at(-1)*i/4),mm.X(c.t.at(-1)*i/4),303)}
+ groups.forEach((g,i)=>{if(!visible.includes(g)||!g.variance)return;const col=colors[i%colors.length];path(v,c.t.map((t,j)=>[mm.X(t),mm.Y(g.variance[j])]),col,2);if(g.fit){const f=g.fit;v.setLineDash([6,4]);path(v,[[mm.X(f.start),mm.Y(f.intercept+2*f.D*f.start)],[mm.X(f.end),mm.Y(f.intercept+2*f.D*f.end)]],col,2);v.setLineDash([])}});
+ const d=ctx("diffusion"),fits=groups.filter(g=>g.fit),lo=Math.min(0,...fits.map(g=>g.fit.D-g.fit.se)),hi=Math.max(1e-14,...fits.map(g=>g.fit.D+g.fit.se)),margin=.12*(hi-lo),
+ q=axes(d,-.5,n-.5,lo-margin,hi+margin,"E/kT (bin)","D (normalized)");
+ path(d,[[q.X(-.5),q.Y(0)],[q.X(n-.5),q.Y(0)]],"#a4b8c0");
+ groups.forEach((g,i)=>{const f=g.fit;if(!f)return;const col=colors[i%colors.length],x=q.X(i),u=q.Y(f.D+f.se),v=q.Y(f.D-f.se);path(d,[[x-5,u],[x+5,u],null,[x,u],[x,v],null,[x-5,v],[x+5,v]],col,1.5);if(f.warnings.length)point(d,[x,q.Y(f.D)],"#d27811",7);point(d,[x,q.Y(f.D)],col,4.5)});ticks(d,q,groups);
+ const stats=[["⟨E/kT⟩ (target 1.5)",c.mean_x],["⟨(E/kT)²⟩ (target 3.75)",c.mean_x2],["L₀ particle-weighted",m?.L0],["D_E energy-weighted",m?.D_energy],["L₁",m?.L1],["L₂",m?.L2],["L₁ − 1.5 L₀",m?.particle_temperature],["L₂ − 1.5 L₁",m?.energy_temperature]];
+ $("stats").replaceChildren(...stats.map(([name,value])=>{const a=document.createElement("div");a.className="stat";const b=document.createElement("b");b.textContent=fmt(value);const p=document.createElement("span");p.className="muted";p.textContent=name;a.append(b,p);return a}));
+ const flagged=groups.filter(g=>!g.fit||g.fit.warnings.length),warn=$("warn");
+ warn.textContent=(flagged.length?flagged.length+" of "+n+" bins have insufficient samples or diagnostic flags. ":"No screening flags — convergence still required. ")+(m?"Convolution uses all bins, including flagged signed slopes. ":"Convolution unavailable because at least one populated bin cannot be fitted. ")+"Max relative energy error "+fmt(c.energy_error)+"; common time "+fmt(c.t.at(-1))+" / "+fmt(c.requested_time)+(c.first_exit_time!==null?"; first exit "+fmt(c.first_exit_time):"");
+ $("rows").replaceChildren(...groups.map(g=>{const tr=document.createElement("tr");const vals=[bin(g),g.N,(100*g.fraction).toFixed(1),(100*g.energy_fraction).toFixed(1),fmt(g.fit?.D),fmt(g.fit?.se),fmt(g.fit?.V),g.fit?(g.fit.warnings.join("; ")||"No flags"):"Insufficient samples"];for(const value of vals){const td=document.createElement("td");td.textContent=value;tr.append(td)}return tr}));
+}
+$("case").onchange=changeCase;$("angle").oninput=draw;$("time").oninput=draw;$("group").onchange=draw;
+$("start").oninput=()=>{if(+$("start").value>+$("end").value)$("end").value=$("start").value;draw()};
+$("end").oninput=()=>{if(+$("end").value<+$("start").value)$("start").value=$("end").value;draw()};
+$("play").onclick=()=>{if(timer){stop();return}if(+$("time").value>=+$("time").max)$("time").value=0;$("play").textContent="Pause";timer=setInterval(()=>{if(+$("time").value>=+$("time").max){stop();return}$("time").value=+$("time").value+1;draw()},90)};
+$("load").onchange=async()=>{try{const file=$("load").files[0];if(file){install(JSON.parse(await file.text()));$("loadError").textContent=""}}catch(e){$("loadError").textContent=e.message}};
+$("reset").onclick=()=>{install(window.thermalExample);$("load").value="";$("loadError").textContent=""};
+install(data);
+</script></body></html>

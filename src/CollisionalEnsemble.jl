@@ -18,33 +18,54 @@ end
 first wall crossing; never fit a survivor-only population. Record a small
 subset of trajectories at exactly the same times as the moments."""
 function ensemble(B;R0=3.,r0=.5,a=1.,q=1.,m=1.,speed=.04,nu=.001,h=.5,n=2000,N=256,stride=20,seed=42,batches=8,delta=1e-5,
-                  ntracks=12,parallel=true,mirror=true,gradB=true,curvature=true)
+                  ntracks=12,parallel=true,mirror=true,gradB=true,curvature=true,
+                  particle_speeds=nothing,particle_frequencies=nothing,retain_displacements=false,max_substeps=10000)
     N>=2*batches && batches>=2 && n>=stride>=1 && h>0 && speed>0 && 0<r0<a<R0 &&
         m>0 && q!=0 && delta>0 && 0<=ntracks<=N || throw(ArgumentError("Invalid ensemble configuration"))
-    nu>=0 && nu*h<=.05 || throw(ArgumentError("Invalid collision step"))
+    nu>=0 && (particle_frequencies!==nothing || nu*h<=.05) || throw(ArgumentError("Invalid collision step"))
+    speeds=particle_speeds===nothing ? fill(Float64(speed),N) : Float64.(particle_speeds)
+    frequencies=particle_frequencies===nothing ? fill(Float64(nu),N) : Float64.(particle_frequencies)
+    length(speeds)==length(frequencies)==N && all(v->isfinite(v)&&v>0,speeds) &&
+        all(v->isfinite(v)&&v>=0,frequencies) || throw(ArgumentError("Invalid particle speeds/frequencies"))
+    # Subcycle the entire orbit/collision split for thermal markers, not merely the pitch kick.
+    # No low-energy cutoff or collision-frequency cap. Fail explicitly if a requested run is too stiff.
+    substeps=ones(Int,N)
+    if particle_speeds!==nothing || particle_frequencies!==nothing
+        for j in 1:N
+            required=max(1.,frequencies[j]*h/.04,speeds[j]*h/(.02*a))
+            required<=max_substeps || throw(ArgumentError("Thermal marker needs too many substeps; reduce h"))
+            substeps[j]=ceil(Int,required)
+        end
+    end
     steps=collect(0:stride:n); K=length(steps)
     dr=zeros(K,N); tracks=zeros(K,ntracks,3)
-    energy_error=zeros(N); first_exit=fill(n+1,N)
+    energy_error=zeros(N); first_exit=fill(n+1,N); exit_time=fill(Inf,N)
     Threads.@threads for j in 1:N
         rng=MersenneTwister(seed+j)
+        v0=speeds[j]; nuj=frequencies[j]; dt=h/substeps[j]
         theta=2π*rand(rng); phi=2π*rand(rng)
         R=R0+r0*cos(theta); x=[R*cos(phi),R*sin(phi),r0*sin(theta)]
-        xi=2rand(rng)-1; y=[x;speed*xi]
-        mu=m*speed^2*(1-xi^2)/(2norm(B(x,0.)))
+        xi=2rand(rng)-1; y=[x;v0*xi]
+        mu=m*v0^2*(1-xi^2)/(2norm(B(x,0.)))
         j<=ntracks && (tracks[1,j,:]=x)
-        k=1
+        k=1; r=r0
         for i in 1:n
-            f(z)=gc_rhs(z,mu,q,m,B;δ=delta,parallel=parallel,mirror=mirror,gradB=gradB,curvature=curvature)
-            k1=f(y); k2=f(y+h/2*k1); k3=f(y+h/2*k2); k4=f(y+h*k3)
-            y=y+h/6*(k1+2k2+2k3+k4)
-            x=y[1:3]; r=hypot(hypot(x[1],x[2])-R0,x[3])
-            if r>=a
-                first_exit[j]=i
-                break
+            for sub in 1:substeps[j]
+                f(z)=gc_rhs(z,mu,q,m,B;δ=delta,parallel=parallel,mirror=mirror,gradB=gradB,curvature=curvature)
+                k1=f(y); k2=f(y+dt/2*k1); k3=f(y+dt/2*k2); k4=f(y+dt*k3)
+                y=y+dt/6*(k1+2k2+2k3+k4)
+                x=y[1:3]; r=hypot(hypot(x[1],x[2])-R0,x[3])
+                if r>=a
+                    first_exit[j]=i
+                    exit_time[j]=(i-1)*h+sub*dt
+                    break
+                end
+                bm=norm(B(x,0.)); v=sqrt(y[4]^2+2mu*bm/m)
+                energy_error[j]=max(energy_error[j],abs(v^2/v0^2-1))
+                xi=scatter(rng,clamp(y[4]/v,-1.,1.),nuj,dt)
+                y[4]=v*xi; mu=m*v^2*(1-xi^2)/(2bm)
             end
-            bm=norm(B(x,0.)); v=sqrt(y[4]^2+2mu*bm/m)
-            energy_error[j]=max(energy_error[j],abs(v^2/speed^2-1))
-            xi=scatter(rng,y[4]/v,nu,h); y[4]=v*xi; mu=m*v^2*(1-xi^2)/(2bm)
+            first_exit[j]<=n && break
             if i%stride==0
                 k+=1; dr[k,j]=r-r0
                 j<=ntracks && (tracks[k,j,:]=x)
@@ -56,8 +77,10 @@ function ensemble(B;R0=3.,r0=.5,a=1.,q=1.,m=1.,speed=.04,nu=.001,h=.5,n=2000,N=2
     bv=hcat([vec(var(dr[:,j:batches:N];dims=2)) for j in 1:batches]...)
     (t=t,mean_dr=vec(mean(dr;dims=2)),variance=vec(var(dr;dims=2)),
      msd=vec(mean(dr.^2;dims=2)),batch_variance=bv,tracks=tracks[keep,:,:],
-     energy_error=maximum(energy_error),N=N,first_exit_time=cutoff<=n ? cutoff*h : nothing,
-     n_exited=count(<=(n),first_exit),requested_time=n*h)
+     energy_error=maximum(energy_error),N=N,first_exit_time=cutoff<=n ? minimum(exit_time) : nothing,
+     n_exited=count(<=(n),first_exit),requested_time=n*h,
+     displacements=retain_displacements ? dr : nothing,speeds=speeds,frequencies=frequencies,
+     max_substeps=maximum(substeps))
 end
 
 function transport_fit(s,tmin,tmax)
