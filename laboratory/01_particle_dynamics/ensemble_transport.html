@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ensemble transport laboratory</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7f8;--ink:#14354b;--muted:#586c79;--line:#d6e0e5;--teal:#007f83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1300px;padding:24px;margin:auto}a{color:#09688e}h1{font-size:clamp(1.7rem,3vw,2.4rem);margin:.4rem 0}h2{font-size:1.04rem;margin:0 0 .4rem}p{margin:.4rem 0}.muted{color:var(--muted);font-size:.87rem}
+.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0}
+label{display:block;font-weight:650}input[type=range],select{width:100%;accent-color:var(--teal)}select,button,input[type=file]{font:inherit}select,button{padding:7px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink)}button{cursor:pointer}canvas{width:100%;height:auto;display:block;background:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stat{padding:12px;background:white;border:1px solid var(--line);border-radius:10px}.stat b{font-size:1.25rem;display:block;font-variant-numeric:tabular-nums}.warning{border-left:4px solid #b47709;padding:10px 14px;background:#fff8e6}ul{margin:4px 0;padding-left:22px}
+@media(max-width:700px){main{padding:12px}.grid,.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><main><a href="../../index.HTML">← Fusion physics textbook</a>
+<h1>From banana orbits to radial diffusion</h1>
+<p>Explore the same simulated particle ensemble in toroidal and straightened geometry, then examine whether its radial variance indicates irreversible transport.</p>
+<div class="card"><label for="load">Load your Julia simulation (ensemble.json)</label><input id="load" type="file" accept=".json,application/json"> <button id="reset">Restore reference run</button>
+<p id="source" class="muted"></p><p id="meta" class="muted"></p><p id="loadError" role="alert"></p></div>
+<div class="controls">
+<div class="card"><label for="case">Collisionality ν*</label><select id="case"></select><p id="regime" class="muted"></p><p class="muted">0: collisionless; ≈1: detrapping competes with bounce; ε⁻³ᐟ²: frequent scattering scale.</p></div>
+<div class="card"><label for="time">Trajectory time <span id="timeLabel"></span></label><input id="time" type="range" min="0" step="1"><button id="play">Play</button><p class="muted">Time shown in normalized units; τ<sub>b</sub> = qR/(v√ε), an inverse bounce frequency.</p></div>
+<div class="card"><label for="angle">Toroidal view angle</label><input id="angle" type="range" min="0" max="360" value="35" step="1"><p class="muted">0°–360°: full rotation of the view only.</p></div>
+</div>
+<div class="grid"><div class="card"><h2>3D tokamak · sampled guiding centres</h2><canvas id="torus" width="600" height="340" aria-label="Projected torus with sampled trajectories"></canvas></div>
+<div class="card"><h2>Unwrapped torus · R₀φ versus Z</h2><canvas id="linear" width="600" height="340" aria-label="Straightened torus showing the same trajectories"></canvas><p class="muted">Seam at 0/2π; trajectories never connect across this seam. Colors identify the same particles.</p></div></div>
+<div class="card"><h2>Fit window</h2><div class="controls">
+<div><label for="start">Start <span id="startLabel"></span></label><input id="start" type="range" min="0" step="1"></div>
+<div><label for="end">End <span id="endLabel"></span></label><input id="end" type="range" min="0" step="1"></div>
+<div><p class="muted">Fit the centered variance with a free intercept. The default is the final half of available time. At least six samples are recommended.</p></div></div></div>
+<div class="stats" id="stats"></div><div class="warning" id="warn"></div>
+<div class="grid"><div class="card"><h2>Radial displacement moments</h2><canvas id="moments" width="600" height="340" aria-label="Centered variance, MSD and linear fit"></canvas><p class="muted"><span style="color:#007f83">━ Centered variance</span> · <span style="color:#777">━ MSD</span> · <span style="color:#d27811">━ Fit</span></p></div>
+<div class="card"><h2>Collisionality scan · last half of each run</h2><canvas id="sweep" width="600" height="340" aria-label="Diffusion coefficients with batch standard error"></canvas><p class="muted">Signed finite-time slopes; categorical spacing on ν*. Error bars ±1 batch SE, not convergence bounds. Orange denotes a screening warning.</p></div></div>
+<p class="muted">These are monoenergetic test-particle measurements, not thermal diffusivity or global confinement time. A guiding-centre collision operator does not include classical gyrophase displacement.</p>
+<p><a href="../../src/CollisionalEnsemble.jl">Julia solver</a> · <a href="../../scripts/simulations/04_neoclassical_ensemble.jl">Run the sweep</a> · <a href="../../scripts/verification/reference_ensemble.py">Independent reference generator</a> · <a href="../../notes/neoclassical_ensemble_methodology.md">Methods and limits</a></p>
+</main><script src="ensemble_example.js"></script><script src="ensemble_analysis.js"></script><script>
+"use strict";
+const $=id=>document.getElementById(id), A=window.transportAnalysis;
+const colors=["#007f83","#cc7016","#7258b4","#2d72c6","#bd3c64","#4b8c2c","#935318","#536779","#a13dae","#207eaa","#c84c2d","#657a30"];
+let data=window.ensembleExample, timer=null;
+const fmt=x=>x==null||!Number.isFinite(x)?"—":Math.abs(x)>0&&(Math.abs(x)<.01||Math.abs(x)>9999)?x.toExponential(3):x.toFixed(3);
+function validate(d){
+ if(!d||!Array.isArray(d.cases)||!d.cases.length||![d.R0,d.a,d.r0,d.q_safety,d.speed,d.N].every(v=>Number.isFinite(v)&&v>0)||!(d.r0<d.a&&d.a<d.R0))throw Error("Invalid geometry or dataset.");
+ for(const c of d.cases){const n=c.t?.length;
+ if(!n||!c.t.every((v,i)=>Number.isFinite(v)&&(!i||v>c.t[i-1]))||!Number.isFinite(c.nu)||!Number.isFinite(c.nu_star)||!Number.isFinite(c.energy_error)||!Array.isArray(c.tracks)||c.tracks.length!==n||![c.mean_dr,c.variance,c.msd].every(a=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite))||!Array.isArray(c.batch_variance)||c.batch_variance.length<2||!c.batch_variance.every(a=>a.length===n&&a.every(Number.isFinite)))throw Error("Malformed moment or trajectory arrays.");
+ if(!c.tracks.every(frame=>Array.isArray(frame)&&frame.length===c.tracks[0].length&&frame.every(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite))))throw Error("Invalid trajectories.");
+ }
+}
+const current=()=>data.cases[+$("case").value||0];
+function stop(){if(timer)clearInterval(timer);timer=null;$("play").textContent="Play"}
+function install(d){validate(d);stop();data=d;$("source").textContent=d.source||"Loaded simulation";
+ $("meta").textContent="N = "+d.N+" · R₀/a = "+fmt(d.R0/d.a)+" · r₀/a = "+fmt(d.r0/d.a)+" · q = "+fmt(d.q_safety)+" · v = "+fmt(d.speed)+" · seed "+d.seed+" · parallel "+d.parallel+" · mirror "+d.mirror+" · ∇B "+d.gradB+" · curvature "+d.curvature;
+ $("case").replaceChildren(...d.cases.map((c,i)=>new Option(String(c.nu_star),i)));$("case").value="0";changeCase();
+}
+function changeCase(){stop();const c=current(),k=c.t.length-1;
+ for(const id of ["time","start","end"])$(id).max=k;
+ $("time").value=k;$("start").value=Math.floor(k/2);$("end").value=k;
+ const eps=data.r0/data.R0;
+ $("regime").textContent="ν = "+fmt(c.nu)+"; ε⁻³ᐟ² = "+fmt(eps**-1.5)+". "+(c.nu_star===0?"Collisionless control":c.nu_star<1?"Nominal banana regime":c.nu_star<eps**-1.5?"Nominal plateau regime":"Nominal high-collisionality regime");
+ draw();
+}
+function ctx(id){const c=$(id);const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);g.font="13px system-ui";return g}
+function path(g,p,col,w=1){if(!p.length)return;g.beginPath();g.strokeStyle=col;g.lineWidth=w;let prev=false;for(const q of p){if(!q){prev=false;continue}prev?g.lineTo(...q):g.moveTo(...q);prev=true}g.stroke()}
+function point(g,p,col,r=3){g.beginPath();g.fillStyle=col;g.arc(...p,r,0,Math.PI*2);g.fill()}
+function renderTraj(c,k){
+ const R=data.R0,a=data.a,ang=+$("angle").value*Math.PI/180;
+ const project=p=>{const X=p[0]*Math.cos(ang)-p[1]*Math.sin(ang),Y=p[0]*Math.sin(ang)+p[1]*Math.cos(ang);const sc=215/(R+a);return [300+sc*X,170+sc*(.48*Y-.87*p[2])]};
+ const tor=(th,ph)=>[(R+a*Math.cos(th))*Math.cos(ph),(R+a*Math.cos(th))*Math.sin(ph),a*Math.sin(th)];
+ const g=ctx("torus"),l=ctx("linear"),twopi=2*Math.PI;
+ for(let j=0;j<12;j++){const th=j*twopi/12;path(g,Array.from({length:101},(_,i)=>project(tor(th,i*twopi/100))),"#d4dee3")}
+ for(let j=0;j<24;j++){const ph=j*twopi/24;path(g,Array.from({length:51},(_,i)=>project(tor(i*twopi/50,ph))),"#e0e7eb")}
+ const unwrap=p=>[55+510*((Math.atan2(p[1],p[0])+twopi)%twopi)/twopi,165-125*p[2]/a];
+ l.strokeStyle="#b9c9d1";l.strokeRect(55,40,510,250);path(l,[[55,165],[565,165]],"#b9c9d1");l.fillStyle="#516b79";l.fillText("0",50,313);l.fillText("2πR₀",527,313);l.fillText("Z = +a",4,45);l.fillText("−a",20,290);
+ const tail=Math.max(0,k-35);
+ for(let j=0;j<(c.tracks[k]?.length||0);j++){
+  const p=c.tracks.slice(tail,k+1).map(frame=>frame[j]), col=colors[j%colors.length];
+  path(g,p.map(project),col,1.4);point(g,project(p.at(-1)),col,3.8);
+  const up=p.map(unwrap),broken=[];for(let i=0;i<up.length;i++){if(i&&Math.abs(up[i][0]-up[i-1][0])>255)broken.push(null);broken.push(up[i])}
+  path(l,broken,col,1.4);point(l,up.at(-1),col,3.8);
+ }
+}
+function axes(g,xmin,xmax,ymin,ymax,xlabel,ylabel){
+ const L=77,T=24,W=490,H=260;const X=x=>L+(x-xmin)/(xmax-xmin||1)*W,Y=y=>T+H-(y-ymin)/(ymax-ymin||1)*H;
+ for(let i=0;i<=4;i++){const y=ymin+(ymax-ymin)*i/4;path(g,[[L,Y(y)],[L+W,Y(y)]],"#e1e8ec");g.fillStyle="#526876";g.textAlign="right";g.fillText(fmt(y),L-7,Y(y)+4)}
+ path(g,[[L,T],[L,T+H],[L+W,T+H]],"#6f8490");g.textAlign="center";g.fillText(xlabel,L+W/2,331);g.textAlign="left";g.fillText(ylabel,L,15);return {X,Y,L,T,W,H};
+}
+function draw(){
+ const c=current(),s=+$("start").value,e=+$("end").value,k=+$("time").value;
+ $("timeLabel").textContent=fmt(c.t[k]);$("startLabel").textContent=fmt(c.t[s]);$("endLabel").textContent=fmt(c.t[e]);
+ renderTraj(c,k);
+ const f=A.diagnostics(data,c,c.t[s],c.t[e]);const tau=data.q_safety*data.R0/(data.speed*Math.sqrt(data.r0/data.R0));
+ const stats=[["D (radial)",f?.D],["Batch SE",f?.se],["Mean drift V",f?.V],["R²",f?.R2],["Early / late D",f?fmt(f.early)+" / "+fmt(f.late):"—"],["Fit Δt / τb",f?.bounces],["νΔt / ε",f?.detrapping],["Max energy error",c.energy_error]];
+ $("stats").replaceChildren(...stats.map(([name,v])=>{const a=document.createElement("div");a.className="stat";const b=document.createElement("b");b.textContent=typeof v==="string"?v:fmt(v);const p=document.createElement("span");p.className="muted";p.textContent=name;a.append(b,p);return a}));
+ const warnings=f?.warnings||["Fewer than three valid fit samples"];const warn=$("warn");warn.replaceChildren();
+ const strong=document.createElement("strong");strong.textContent=warnings.length?"Screening flags — do not treat as converged transport":"No screening flags — convergence still required";warn.append(strong);
+ const p=document.createElement("p");p.textContent="τb = "+fmt(tau)+"; last common sample "+fmt(c.t.at(-1))+" / "+fmt(c.requested_time)+". "+(c.first_exit_time!==null?"First exit time: "+fmt(c.first_exit_time)+".":"No simulated boundary crossing.");warn.append(p);
+ if(warnings.length){const ul=document.createElement("ul");for(const w of warnings){const li=document.createElement("li");li.textContent=w;ul.append(li)}warn.append(ul)}
+ const g=ctx("moments"),fitVals=f?[f.intercept+2*f.D*f.start,f.intercept+2*f.D*f.end]:[], ymax=Math.max(1e-12,...c.variance,...c.msd,...fitVals),ymin=Math.min(0,...fitVals);
+ const m=axes(g,0,c.t.at(-1)||1,ymin,ymax*1.08,"time (normalized)","radial displacement²");
+ g.fillStyle="#f1f8f6";g.fillRect(m.X(c.t[s]),m.T,Math.max(0,m.X(c.t[e])-m.X(c.t[s])),m.H);
+ for(let i=0;i<=4;i++){g.textAlign="center";g.fillStyle="#526876";g.fillText(fmt(c.t.at(-1)*i/4),m.X(c.t.at(-1)*i/4),303)}
+ path(g,c.t.map((t,i)=>[m.X(t),m.Y(c.msd[i])]),"#777",1.3);path(g,c.t.map((t,i)=>[m.X(t),m.Y(c.variance[i])]),"#007f83",2);
+ if(f)path(g,[[m.X(f.start),m.Y(fitVals[0])],[m.X(f.end),m.Y(fitVals[1])]],"#d27811",2.4);
+ const h=ctx("sweep"),fs=data.cases.map(p=>A.diagnostics(data,p,p.t.at(-1)/2,p.t.at(-1)));
+ let lo=Math.min(0,...fs.filter(Boolean).map(f=>f.D-f.se)),hi=Math.max(1e-12,...fs.filter(Boolean).map(f=>f.D+f.se));const margin=.12*(hi-lo);
+ const z=axes(h,-.5,data.cases.length-.5,lo-margin,hi+margin,"ν* (categorical)","D (normalized)");
+ path(h,[[z.X(-.5),z.Y(0)],[z.X(data.cases.length-.5),z.Y(0)]],"#9aabb4");
+ fs.forEach((f,i)=>{h.fillStyle="#526876";h.textAlign="center";h.fillText(String(data.cases[i].nu_star),z.X(i),303);if(!f)return;const col=f.warnings.length?"#c78322":"#007f83",x=z.X(i),u=z.Y(f.D+f.se),v=z.Y(f.D-f.se);
+ path(h,[[x-5,u],[x+5,u],null,[x,u],[x,v],null,[x-5,v],[x+5,v]],col,1.3);point(h,[x,z.Y(f.D)],col,i===+$("case").value?6:4)});
+}
+$("case").onchange=changeCase;$("angle").oninput=draw;$("time").oninput=draw;
+$("start").oninput=()=>{if(+$("start").value>+$("end").value)$("end").value=$("start").value;draw()};
+$("end").oninput=()=>{if(+$("end").value<+$("start").value)$("start").value=$("end").value;draw()};
+$("play").onclick=()=>{if(timer){stop();return}if(+$("time").value>=+$("time").max)$("time").value=0;$("play").textContent="Pause";timer=setInterval(()=>{if(+$("time").value>=+$("time").max){stop();return}$("time").value=+$("time").value+1;draw()},90)};
+$("load").onchange=async()=>{try{const file=$("load").files[0];if(file){install(JSON.parse(await file.text()));$("loadError").textContent=""}}catch(e){$("loadError").textContent=e.message}};
+$("reset").onclick=()=>{install(window.ensembleExample);$("load").value="";$("loadError").textContent=""};
+install(data);
+</script></body></html>
