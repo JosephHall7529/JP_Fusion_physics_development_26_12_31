@@ -21,3 +21,17 @@ The nominal banana, plateau, and frequent-scattering ranges have boundaries near
 
 ## Link to energy confinement
 Monoenergetic radial D is not heat diffusivity χ. A thermal distribution, energy-dependent collisions, energy-weighted fluxes and gradient response are required to construct transport coefficients; ultimately solve radial energy balance with geometry and sources to obtain τ_E=W/P_loss. A local diffusion time a²/D is not a measured energy confinement time.
+
+## First reference measurements
+Final-half fit (1000–2000 normalized time units, sample spacing 40; all 256 particles retained). Values from the browser reference dataset, not the Julia solver.
+
+| ν* | D (normalized) | batch SE | Screening flags |
+|---:|---:|---:|---|
+| 0 | 1.574e−6 | 2.386e−7 | Collisionless control |
+| 0.01 | 1.363e−6 | 1.519e−7 | Few detrapping intervals |
+| 0.1 | 9.980e−7 | 2.031e−7 | Few detrapping intervals |
+| 1 | 1.039e−6 | 4.106e−7 | Few detrapping intervals, split-window disagreement |
+| 10 | 3.552e−6 | 2.818e−7 | None by the screening rules |
+| 30 | 7.191e−6 | 4.238e−7 | Large radial excursion |
+
+The collisionless slope is decidedly nonzero despite the lack of scattering: the initial orbit ensemble has not established a stationary decorrelated phase distribution on this observation window. That is a finite-time measurement, not evidence of collisionless diffusive transport. The low-collisionality cases sample fewer than one detrapping scale; regime slopes cannot be inferred. Even the unflagged ν*=10 result requires timestep, particle count, duration and local-domain convergence. The analytic-derivative comparison and stochastic-moment check passed; the JavaScript fit passed a synthetic known-slope test. A full Julia runtime and visual-browser verification remain pending.
