@@ -12,6 +12,8 @@ include("CollisionalEnsemble.jl")
 include("ThermalEnsemble.jl")
 include("LinearWaves.jl")
 include("LinearMHD.jl")
+include("ReducedInstabilities.jl")
+export ReducedInstabilities
 
 export Particles, ToroidalGeometry, FullOrbit, GuidingCentre, TokamakField,
        BananaOrbit, CollisionalEnsemble, ThermalEnsemble, LinearWaves, LinearMHD
