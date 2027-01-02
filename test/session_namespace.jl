@@ -25,15 +25,18 @@ end
         cp(joinpath(@__DIR__, "..", "scripts", "simulations", "02_toroidal_full_orbit.jl"), script)
         Base.include(OrbitSessionRegression, source)
         Core.eval(OrbitSessionRegression, :(using .FullOrbit))
-        original = OrbitSessionRegression.FullOrbit
+        original = Base.invokelatest(getproperty, OrbitSessionRegression, :FullOrbit)
         for _ in 1:2
             Base.include(OrbitSessionRegression, script)
-            @test OrbitSessionRegression.FullOrbit === original
-            @test Base.invokelatest(OrbitSessionRegression.B, [3., 0., 0.], 0.) ≈ [0., 2., 0.]
-            @test length(OrbitSessionRegression.sol.t) > 1
+            @test Base.invokelatest(getproperty, OrbitSessionRegression, :FullOrbit) === original
+            B = Base.invokelatest(getproperty, OrbitSessionRegression, :B)
+            @test Base.invokelatest(B, [3., 0., 0.], 0.) ≈ [0., 2., 0.]
+            sol = Base.invokelatest(getproperty, OrbitSessionRegression, :sol)
+            @test length(sol.t) > 1
         end
         csv = joinpath(root, "data", "simulated", "toroidal_full_orbit.csv")
         @test isfile(csv)
-        @test length(readlines(csv)) == length(OrbitSessionRegression.sol.t) + 1
+        sol = Base.invokelatest(getproperty, OrbitSessionRegression, :sol)
+        @test length(readlines(csv)) == length(sol.t) + 1
     end
 end

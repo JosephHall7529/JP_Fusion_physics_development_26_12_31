@@ -1,24 +1,18 @@
-using Test, LinearAlgebra
-if !isdefined(@__MODULE__, :Particles)
-    include(joinpath(@__DIR__,"..","src","Particles.jl"))
-end
-@testset "Uniform magnetic field" begin
-    r=zeros(3); v=[1.,0.3,0.2]; B=[0.,0.,1.]; E=zeros(3)
-    for q in (-1.,1.)
-        errors=Float64[]
-        for n in (100,200,400)
-            R,V=Particles.integrate_orbit(r,v,q,1.,E,B,2π/n,n)
-            re,ve=Particles.exact_orbit(r,v,q,1.,1.,2π)
-            push!(errors,norm(R[:,end]-re)+norm(V[:,end]-ve))
-            @test maximum(abs.(sum(abs2,V;dims=1).-dot(v,v))) < 1e-12
-        end
-        @test errors[1]/errors[2] > 3.8
-        @test errors[2]/errors[3] > 3.8
-    end
-    re,ve=Particles.exact_orbit(r,v,1.,1.,0.,2.)
-    @test re≈2v
-    @test ve≈v
-end
+using Test
+using JPFusionPhysics: Particles, ToroidalGeometry, FullOrbit, GuidingCentre,
+                       TokamakField, BananaOrbit, CollisionalEnsemble, ThermalEnsemble
 
-# Exercise the exact VSCodium workflow (conflicting imports and repeated evaluation).
-include(joinpath(@__DIR__, "session_namespace.jl"))
+# Pkg.test() executes this file. The imports above ensure the individual test
+# files exercise the installed package's namespaces rather than re-including
+# solver source. Each file also supports independent execution from VSCodium.
+@testset "JPFusionPhysics" begin
+    include("gyromotion.jl")
+    include("geometry.jl")
+    include("full_orbit.jl")
+    include("guiding_centre.jl")
+    include("tokamak_field.jl")
+    include("banana_orbit.jl")
+    include("collisional_ensemble.jl")
+    include("thermal_ensemble.jl")
+    include("session_namespace.jl")
+end
