@@ -1,0 +1,33 @@
+.wave-lab { max-width:1100px; }
+.wave-lab .wave-mode { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+.wave-lab .wave-mode label { font-weight:650; }
+.wave-lab .wave-mode select { flex:1; min-width:190px; }
+.wave-explanation { color:#405d68; font-size:.94rem; max-width:75ch; }
+.wave-parameters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px 20px; margin-top:10px; }
+.wave-parameters label { display:block; min-width:0; font-size:.89rem; }
+.wave-parameters label > span { display:flex; justify-content:space-between; gap:7px; font-weight:650; align-items:baseline; }
+.wave-parameters output { font-weight:600; font-variant-numeric:tabular-nums; color:#086c70; white-space:nowrap; }
+.wave-parameters select { width:100%; margin-top:7px; }
+.wave-parameters small { display:block; color:#526878; font-weight:400; line-height:1.45; }
+.wave-check { align-self:center; padding-top:5px; }
+.wave-toolbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:15px 0 8px; }
+.wave-toolbar input { flex:1; min-width:110px; }
+.wave-toolbar output { min-width:100px; font-variant-numeric:tabular-nums; }
+.wave-readout { background:#edf5f2; border-left:3px solid #096b71; padding:9px 12px; font-size:.89rem; line-height:1.55; margin:8px 0; }
+.wave-legend { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.78rem; color:#465f6a; margin:13px 0 8px; }
+.wave-legend .swatch { display:inline-block; width:15px; height:8px; border:0; border-radius:3px; margin-left:5px; }
+.wave-legend .blue {background:#2478b2}.wave-legend .red {background:#c64f28}
+.parcel-dot { width:8px;height:8px;border-radius:50%;background:#213749;display:inline-block;margin-left:5px; }
+.wave-dispersion { margin:10px 0; }
+.wave-import { margin-top:14px; }
+.wave-warning { color:#87520d; font-size:.85rem; }
+.wave-lab #source { color:#526878;font-size:.85rem; }
+.wave-lab #error { color:#a13b29; }
+.wave-lab .wave-scales { border-top:1px solid #d5e0e3;padding-top:7px;font-size:.87rem; }
+.wave-lab .wave-scales p { color:#526878; margin:6px 0; }
+body[data-textbook-embed].wave-lab .wave-mode { display:none; }
+body[data-textbook-embed].wave-lab .wave-parameters { gap:10px 15px; }
+@media(max-width:750px){.wave-parameters{grid-template-columns:repeat(2,minmax(0,1fr));}.wave-toolbar output{min-width:0}.wave-lab .wave-mode select{min-width:0}}
+@media(max-width:440px){.wave-parameters{grid-template-columns:1fr}.wave-toolbar{gap:7px}}
+
+.wave-lab.is-imported .wave-parameters { display:none; }

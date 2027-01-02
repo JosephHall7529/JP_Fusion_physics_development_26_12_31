@@ -10,8 +10,10 @@ include("TokamakField.jl")
 include("BananaOrbit.jl")
 include("CollisionalEnsemble.jl")
 include("ThermalEnsemble.jl")
+include("LinearWaves.jl")
 
 export Particles, ToroidalGeometry, FullOrbit, GuidingCentre, TokamakField,
-       BananaOrbit, CollisionalEnsemble, ThermalEnsemble
+       BananaOrbit, CollisionalEnsemble, ThermalEnsemble, LinearWaves
 
 end
+

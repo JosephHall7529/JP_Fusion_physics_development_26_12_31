@@ -1,6 +1,6 @@
 using Test
 using JPFusionPhysics: Particles, ToroidalGeometry, FullOrbit, GuidingCentre,
-                       TokamakField, BananaOrbit, CollisionalEnsemble, ThermalEnsemble
+                       TokamakField, BananaOrbit, CollisionalEnsemble, ThermalEnsemble, LinearWaves
 
 # Pkg.test() executes this file. The imports above ensure the individual test
 # files exercise the installed package's namespaces rather than re-including
@@ -14,5 +14,7 @@ using JPFusionPhysics: Particles, ToroidalGeometry, FullOrbit, GuidingCentre,
     include("banana_orbit.jl")
     include("collisional_ensemble.jl")
     include("thermal_ensemble.jl")
+    include("linear_waves.jl")
     include("session_namespace.jl")
 end
+

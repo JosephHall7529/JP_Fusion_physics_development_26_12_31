@@ -10,7 +10,7 @@ include("main.jl")
 ```
 
 The runner activates and instantiates the project using its own file location,
-executes the complete Julia test suite, then includes the five numbered
+executes the complete Julia test suite, then includes the six numbered
 simulation scripts in order. A failing test stops the full run. Each stage is
 timed and the results are saved under `data/simulated/` (existing generated
 files with the same names are replaced). The ensemble sweeps can take
@@ -58,9 +58,9 @@ Pkg.instantiate()
 Pkg.test()
 ```
 
-This runs `test/runtests.jl`, which includes all nine Julia test files (uniform-field
+This runs `test/runtests.jl`, which includes all ten Julia test files (uniform-field
 orbits, toroidal geometry, full orbits, guiding centres, tokamak field, banana
-integrator, collisional and thermal ensembles, and repeated-session regression).
+integrator, collisional and thermal ensembles, linear waves, and repeated-session regression).
 To run an individual test interactively, for example:
 
 ```julia
@@ -81,3 +81,8 @@ verification can be run with `node test/thermal_analysis.js`.
 If a locally-created untracked `Project.toml` prevents pulling the committed
 project file, first back it up or rename it; do not discard any local dependencies
 you still need. Resolve the environment after updating the package metadata.
+
+
+## Linear collective waves
+
+Chapters 3–5 introduce acoustic, warm Langmuir and parallel shear Alfvén waves as periodic Fourier-Galerkin systems. Run `scripts/simulations/06_linear_waves.jl` for Julia RK4 solutions and fixed-duration convergence data. The locally uniform ring viewer ([linear_waves.html](laboratory/02_collective_dynamics/linear_waves.html)) uses an independent exact reference by default; load a generated CSV to play the integrated samples and compare phase/energy error. No third-party Julia dependencies were added. The full toroidal MHD solver, oblique magnetosonic waves, damping and nonlinear coupling remain future work. See [the numerical methodology](notes/linear_waves_methodology.md).

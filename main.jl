@@ -16,6 +16,7 @@ run_full_orbit = true
 run_banana_orbit = true
 run_neoclassical_ensemble = true
 run_thermal_ensemble = true
+run_linear_waves = true
 
 ## 3. Numerical verification
 if run_tests
@@ -62,6 +63,12 @@ if run_thermal_ensemble
     main_results[:thermal_ensemble] = (dataset=data, output=out)
 end
 
+if run_linear_waves
+    println("\n=== 06 — Linear fluid and Alfvén waves ===")
+    @time include(joinpath(simulation_dir, "06_linear_waves.jl"))
+    main_results[:linear_waves] = (solutions=wave_results, output=wave_output)
+end
+
 ## 5. Inspect the results
 println("\n=== Finished selected experiments ===")
 println("Completed simulations: ", length(main_results))
@@ -70,3 +77,4 @@ if !isempty(main_results)
     println("In-memory results: main_results (keys: ", join(sort!(string.(collect(keys(main_results)))), ", "), ")")
 end
 # Open index.HTML to explore methods and the interactive laboratories.
+

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How collective waves propagate</title><link rel="stylesheet" href="../assets/textbook.css">
+<link rel="stylesheet" href="waves.css"></head>
+<body class="lab wave-lab">
+<header class="lab-heading"><nav class="breadcrumb" aria-label="Laboratory navigation"><a href="../../index.HTML">Textbook</a><span> / </span><a href="../../index.HTML#chapter-3">Fluid descriptions</a><span> · </span><a href="../../notes/linear_waves_methodology.md">Methodology</a></nav>
+<h1>How collective waves propagate</h1><p>Follow the same wave around a circular flux tube and on an unwrapped coordinate. The pattern travels; a fluid parcel oscillates about its equilibrium position. The ring is a periodic visual mapping of a locally uniform one-dimensional model.</p></header>
+<section class="panel wave-controls">
+<div class="wave-mode"><label for="model">Restoring mechanism</label><select id="model"><option value="acoustic">Pressure · acoustic wave</option><option value="langmuir">Electric field · Langmuir wave</option><option value="alfven">Magnetic tension · shear Alfvén wave</option></select></div>
+<p id="model-explanation" class="wave-explanation"></p>
+<div class="wave-parameters">
+<label for="harmonic"><span>Harmonic m <output id="harmonic-value"></output></span><input id="harmonic" type="range" min="1" max="12" step="1" value="3"><small>m = 1: one wavelength per circuit.</small></label>
+<label for="amplitude"><span>Perturbation amplitude <output id="amplitude-value"></output></span><input id="amplitude" type="range" min=".01" max=".10" step=".01" value=".04"><small>0.01 = 1% of background density or field. Small amplitudes justify linearisation.</small></label>
+<label for="speed"><span id="speed-name">Normalized speed c <output id="speed-value"></output></span><input id="speed" type="range" min="0" max="4" step=".05" value=".6"><small id="speed-scale"></small></label>
+<label id="plasma-control" for="plasma" hidden><span>Restoring frequency Ω<sub>p</sub> <output id="plasma-value"></output></span><input id="plasma" type="range" min="1" max="20" step=".5" value="8"><small>Ω<sub>p</sub> = ω<sub>pe</sub>L<sub>ref</sub>/v<sub>ref</sub>. Deliberately reduced for illustration.</small></label>
+<label for="launch"><span>Initial condition</span><select id="launch"><option value="right">Travelling in +s</option><option value="left">Travelling in −s</option><option value="standing">Standing · initial velocity zero</option></select><small>Compare propagation of crests with oscillation about equilibrium.</small></label>
+<label class="wave-check" for="neighbor"><input id="neighbor" type="checkbox"> Add adjacent harmonic m+1 <small>Two linear modes; their amplitude sum stays fixed initially.</small></label>
+</div>
+<details class="wave-scales"><summary>Reference units and wavelength scales</summary>
+<p>Choose L<sub>ref</sub> = 3 m (e.g. JET major radius) and v<sub>ref</sub> = 10<sup>6</sup> m/s as illustrative scales. For L = 2π the physical major radius is L<sub>ref</sub>. Time unit = 3 μs. For another physical wave, convert its speed and frequency into these dimensionless units. The Langmuir browser range intentionally does not approximate a reactor-scale ω<sub>pe</sub>.</p>
+<p>At electron density 10<sup>20</sup> m<sup>−3</sup>, ω<sub>pe</sub> ≈ 5.64×10<sup>11</sup> rad/s (≈90 GHz), or Ω<sub>p</sub> ≈ 1.69×10<sup>6</sup> for these references. The warm-fluid closure is a long-wavelength approximation, not a kinetic Landau-damping model.</p></details>
+</section>
+<div class="wave-toolbar"><button id="play" class="primary" type="button" aria-pressed="false">Play</button><button id="restart" type="button">Restart</button><label for="time">Wave time</label><input id="time" type="range" min="0" max="1" step="any" value="0"><output id="time-value"></output></div>
+<div class="wave-readout" id="readout" aria-live="off"></div>
+<div class="wave-legend"><span class="swatch blue"></span> Negative perturbation <span class="swatch red"></span> Positive perturbation <span class="parcel-dot"></span> Fluid parcels (displacement ×6 for visibility)</div>
+<div class="grid wave-views">
+<div class="figure-card"><h2 id="figure-ring">The periodic flux tube</h2><canvas id="ring" width="640" height="420" aria-label="Projected torus coloured by the wave perturbation; fluid parcels oscillate"></canvas><label for="angle">View rotation <output id="angle-value"></output></label><input id="angle" type="range" min="0" max="360" step="1" value="35"><small>180° = opposite view. Only the viewpoint changes.</small></div>
+<div class="figure-card"><h2 id="figure-unwrapped">Unwrapped wave and velocity</h2><canvas id="profiles" width="640" height="420" aria-label="Synchronized perturbation and velocity versus one turn of the periodic coordinate"></canvas><p class="muted" id="profile-caption"></p></div>
+</div>
+<section class="figure-card wave-dispersion"><h2 id="figure-dispersion">Why do the crests move at different speeds?</h2>
+<canvas id="dispersion" width="740" height="280" aria-label="Dispersion relation with selected harmonics highlighted"></canvas>
+<p id="dispersion-caption" class="muted"></p><p id="validity" class="wave-warning"></p></section>
+<details class="panel wave-import"><summary>Compare with the Julia numerical solution</summary>
+<p>Run <a href="../../scripts/simulations/06_linear_waves.jl">06_linear_waves.jl</a> to integrate the coupled Fourier states with RK4 and export CSV. Select an acoustic, langmuir or alfven CSV here to play the integrated samples without rerunning the solver in JavaScript. The exact solution provides an independent phase and energy check.</p>
+<label for="load">Import Julia wave CSV</label> <input id="load" type="file" accept=".csv,text/csv"> <button id="reset" type="button">Return to analytical reference</button>
+<p id="source" role="status">Source: exact analytical browser reference.</p><p id="error" role="alert"></p>
+</details>
+<div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="omega squared equals c squared k squared plus omega p squared"><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><msup><mi>k</mi><mn>2</mn></msup><mo>+</mo><msup><msub><mi>Ω</mi><mi>p</mi></msub><mn>2</mn></msup></mrow></math></div><div class="equation-meaning"><strong>One modal structure, three physical restoring mechanisms</strong><p>Ω<sub>p</sub> is zero for acoustic and shear Alfvén waves. The Alfvén perturbation is transverse magnetic field, not density. Linearity allows addition of modes but no mode coupling or turbulence.</p></div></div>
+<nav class="lab-nav" aria-label="Adjacent chapters"><a href="../../index.HTML#chapter-3">← Fluid descriptions</a><a href="../../index.HTML#chapter-4">Plasma waves</a><a href="../../index.HTML#chapter-5">MHD waves →</a></nav>
+<script src="../01_particle_dynamics/orbit_playback.js"></script><script src="wave_analysis.js"></script><script src="wave_lab.js"></script><script src="../assets/figure-embed.js"></script>
+</body></html>
