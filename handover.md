@@ -110,3 +110,12 @@ Then progress in coherent increments:
 6. Couple radial fluxes to particle/energy balance and profile evolution. Design controlled numerical experiments that reveal how mechanisms change confinement time and relate to scaling without claiming predictive agreement prematurely.
 
 Keep each addition pedagogically useful today even if the overarching solver is years of work. Preserve previously working examples, avoid unnecessary framework rewrites, and update this handover and textbook when the scientific or design contract changes.
+
+
+## 8. Pedagogical design contract (2027-01-02)
+
+Physical understanding takes priority over mathematical sophistication. Introduce configuration, mechanism, consequence, governing equation, then numerical experiment. Every figure must answer a named physical question, have a motivating introduction and an interpretation. Prefer a few connected figures over a dashboard of diagnostics. Keep numerical verification, convergence and calibration in expandable technical resources unless directly relevant to physical intuition. Preserve Julia as the scientific solver; lightweight browser correlation experiments are explicitly illustrative.
+
+Chapter 8 now introduces reconnection topology, pressure flattening and bootstrap-current deficit before the dimensional NTM model (src/NTM.jl, scripts/simulations/08_ntm.jl, test/ntm.jl). This model is synthetic and not experimentally calibrated. Chapter 11 introduces radial displacement across a density gradient and an interactive prescribed cross-phase experiment (laboratory/assets/phase-lab.js). With phi=cos(theta), n=cos(theta+delta), ky=1, mean flux=-sin(delta)/2. These figures are conceptual, not equilibrium or turbulence solutions. Julia and browser execution still need verification.
+
+Before adding further closures, audit all chapters for figure purpose, physical interpretation, and placement of verification diagnostics. Retain existing working simulations. Future NTM figures should synchronize toroidal and unfolded topology and derive pressure/current profiles from actual models when available. Future drift-wave figures should show the electron response, propagation and flux before growth-rate spectra. Do not equate prescribed phase with predicted transport.
