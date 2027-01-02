@@ -16,3 +16,11 @@ Local leading-order gyrocentre r_gc=r+m(v×B)/(q B²); this is a diagnostic, not
 
 ## Verification
 Tests cover field orientation, magnetic energy, reversibility, uniform electric acceleration and second-order convergence against a finer solution. Further tests should measure drift error, wall event error, gyro-phase and canonical toroidal momentum. Tests have not yet been executed. References: Boris (1970), Relativistic plasma simulation—optimization of a hybrid code; Birdsall and Langdon, Plasma Physics via Computer Simulation. Exact edition passages pending.
+
+
+## Interactive full-orbit comparison
+The full Lorentz mode in `laboratory/01_particle_dynamics/full_orbit.html` uses the independent normalised midpoint Boris algorithm in `orbit_mechanisms.js`, with h ≤ 0.04 in reference inverse gyrofrequency units. The Julia SI solver remains the numerical reference implementation. The user selects a physical field, and a reference (same magnetic field with E=0, toroidal field with the same E, or uniform Cartesian field with the same E). Both use the same r(0), v(0), step size and time grid. Energy residual is max |K(t)-K(0)-q Ez (Z(t)-Z(0))| in normalised units (q=1).
+
+Both trajectories stop at the last common sample inside the circular wall if either reaches the wall; crossing time is sampled, not interpolated. The unwrapped s coordinate uses the continuous accumulated azimuth (R0 Δφ). Radial and vertical changes are measured from each trajectory's launch; the local gyrocentre diagnostic is likewise referenced to its own initial position. Select elapsed time or s for the horizontal axis; a timeline sets the same physical time for all markers. Difference curves represent selected minus reference displacement at the same time and include phase differences, not just drift. The diagnostic model is separate from full Lorentz mode: see [guiding-centre methodology](guiding_centre_methodology.md).
+
+Verification: run `node --test test/orbit_laboratory.test.js` from the repository root. Tests check the playback controller, both pages' event wiring using a lightweight DOM/canvas harness, reduced exact limits and interaction, matching common time and Boris magnetic-only energy conservation. This is not a real browser rendering or Julia runtime test.

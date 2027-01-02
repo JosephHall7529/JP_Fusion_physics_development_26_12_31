@@ -18,4 +18,4 @@ Reduced guiding centre: parallel streaming, E×B drift, grad-B drift, curvature 
 
 Display full trajectory, guiding centre, selected drift diagnostics, baseline and interaction residual independently. Distinguish display toggles from physics toggles. Use common initial conditions, time interval, solver tolerances and units. Report energy error where conservation is expected.
 
-Status: design specification only; coupled mechanism controls not yet implemented.
+Status: implemented for restricted toroidal guiding-centre motion in the orbit mechanism laboratory. The full Lorentz mode compares actual physical fields with a matched reference. An independent sum of selected single-term displacement coordinates (all other terms off) gives the additive prediction; the visual individual drift overlays retain reference streaming. The matched-time leave-one-out table and optional trajectory overlay answer a different question: what changes when a selected term is removed? See [guiding-centre methodology](guiding_centre_methodology.md) and [full-orbit methodology](full_orbit_methodology.md).
