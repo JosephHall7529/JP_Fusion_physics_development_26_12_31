@@ -1,0 +1,5 @@
+.mhd-lab .mhd-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:1rem;padding-top:1rem;border-top:1px solid #d5dce1}
+.mhd-branches label,.ring-options label{display:flex;flex-direction:column;gap:4px;font-weight:600;min-width:0}
+.mhd-branches label small,.ring-options small{font-weight:400}.mhd-branches .fast{color:#ae3a2f}.mhd-branches .slow{color:#17678b}.mhd-branches .alfven{color:#7650a1}
+.mhd-branches input{width:100%;accent-color:currentColor}.ring-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ring-options select{min-width:0;max-width:100%}.mhd-table{overflow-x:auto}.mhd-table table{width:100%;border-collapse:collapse;font-size:.86rem}.mhd-table th,.mhd-table td{padding:.5rem;text-align:right;border-bottom:1px solid #d5dce1;white-space:nowrap}.mhd-table th:first-child,.mhd-table td:first-child{text-align:left}.mhd-table th{font-weight:600}.mhd-lab canvas{display:block;width:100%;height:auto}.mhd-lab .wave-warning:empty{display:none}
+@media(max-width:600px){.mhd-lab .mhd-branches,.ring-options{grid-template-columns:1fr}.mhd-lab .mhd-branches{gap:10px}}

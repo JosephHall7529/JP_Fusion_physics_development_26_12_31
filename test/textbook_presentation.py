@@ -18,7 +18,7 @@ LAB = Path("laboratory/01_particle_dynamics")
 PAGES = [Path("index.HTML")] + [LAB / name for name in (
     "toroidal_orbit.html", "full_orbit.html", "banana_orbit.html",
     "ensemble_transport.html", "thermal_transport.html"
-)] + [Path("laboratory/02_collective_dynamics/linear_waves.html")]
+)] + [Path("laboratory/02_collective_dynamics/linear_waves.html"), Path("laboratory/02_collective_dynamics/mhd_waves.html")]
 NS = "{http://www.w3.org/1998/Math/MathML}"
 
 class Page(HTMLParser):
@@ -80,7 +80,7 @@ def main():
     chapters = re.findall(r'<section class="chapter" id="chapter-(\d+)">(.*?)</section>', index.text, flags=re.S)
     assert len(chapters) == 16 and all("<math " in body for _, body in chapters)
     inline_figures = re.findall(r'data-frame-src="([^"]+)" data-frame-title="([^"]+)"', index.text)
-    assert len(inline_figures) >= 12, "existing activities should retain their in-flow figures"
+    assert len(inline_figures) >= 13, "existing activities should retain their in-flow figures"
     from html import unescape
     from urllib.parse import parse_qs
     for url, title in inline_figures:
@@ -99,6 +99,8 @@ def main():
     for name, ids in expected.items():
         assert ids <= pages[(LAB / name).as_posix()].controls, (name, "missing controls")
     assert {"model", "harmonic", "amplitude", "speed", "plasma", "launch", "neighbor", "time", "play", "restart", "angle", "load", "reset"} <= pages["laboratory/02_collective_dynamics/linear_waves.html"].controls
+    assert {"theta","cs","va","harmonic","launch","periods","fast","slow","alfven","play","restart","time","angle","colour","load","reset"} <= pages["laboratory/02_collective_dynamics/mhd_waves.html"].controls
+    assert (ROOT / "handover.md").is_file() or "handover.md" in tracked
     print(f"Checked {len(pages)} pages, {len(chapters)} chapters, {formula_count} MathML expressions, {link_count} local links, and preserved controls.")
 
 if __name__ == "__main__":

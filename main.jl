@@ -17,6 +17,7 @@ run_banana_orbit = true
 run_neoclassical_ensemble = true
 run_thermal_ensemble = true
 run_linear_waves = true
+run_linear_mhd = true
 
 ## 3. Numerical verification
 if run_tests
@@ -67,6 +68,12 @@ if run_linear_waves
     println("\n=== 06 — Linear fluid and Alfvén waves ===")
     @time include(joinpath(simulation_dir, "06_linear_waves.jl"))
     main_results[:linear_waves] = (solutions=wave_results, output=wave_output)
+end
+
+if run_linear_mhd
+    println("\n=== 07 — Oblique linear ideal MHD ===")
+    @time include(joinpath(simulation_dir, "07_linear_mhd.jl"))
+    main_results[:linear_mhd] = (solutions=mhd_results, output=mhd_output)
 end
 
 ## 5. Inspect the results

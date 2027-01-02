@@ -10,7 +10,7 @@ include("main.jl")
 ```
 
 The runner activates and instantiates the project using its own file location,
-executes the complete Julia test suite, then includes the six numbered
+executes the complete Julia test suite, then includes the seven numbered
 simulation scripts in order. A failing test stops the full run. Each stage is
 timed and the results are saved under `data/simulated/` (existing generated
 files with the same names are replaced). The ensemble sweeps can take
@@ -58,9 +58,9 @@ Pkg.instantiate()
 Pkg.test()
 ```
 
-This runs `test/runtests.jl`, which includes all ten Julia test files (uniform-field
+This runs `test/runtests.jl`, which includes all eleven Julia test files (uniform-field
 orbits, toroidal geometry, full orbits, guiding centres, tokamak field, banana
-integrator, collisional and thermal ensembles, linear waves, and repeated-session regression).
+integrator, collisional and thermal ensembles, linear waves, oblique ideal MHD, and repeated-session regression).
 To run an individual test interactively, for example:
 
 ```julia
@@ -85,4 +85,12 @@ you still need. Resolve the environment after updating the package metadata.
 
 ## Linear collective waves
 
-Chapters 3–5 introduce acoustic, warm Langmuir and parallel shear Alfvén waves as periodic Fourier-Galerkin systems. Run `scripts/simulations/06_linear_waves.jl` for Julia RK4 solutions and fixed-duration convergence data. The locally uniform ring viewer ([linear_waves.html](laboratory/02_collective_dynamics/linear_waves.html)) uses an independent exact reference by default; load a generated CSV to play the integrated samples and compare phase/energy error. No third-party Julia dependencies were added. The full toroidal MHD solver, oblique magnetosonic waves, damping and nonlinear coupling remain future work. See [the numerical methodology](notes/linear_waves_methodology.md).
+Chapters 3–5 introduce acoustic, warm Langmuir and parallel shear Alfvén waves as periodic Fourier-Galerkin systems. Run `scripts/simulations/06_linear_waves.jl` for Julia RK4 solutions and fixed-duration convergence data. The locally uniform ring viewer ([linear_waves.html](laboratory/02_collective_dynamics/linear_waves.html)) uses an independent exact reference by default; load a generated CSV to play the integrated samples and compare phase/energy error. No third-party Julia dependencies were added. The full toroidal MHD solver, damping and nonlinear coupling remain future work. See [the numerical methodology](notes/linear_waves_methodology.md).
+
+### Oblique ideal MHD
+
+Chapter 5 now includes [fast, slow and shear Alfvén waves](laboratory/02_collective_dynamics/mhd_waves.html), with independent controls and an angle-dependent dispersion plot. [LinearMHD.jl](src/LinearMHD.jl) integrates the six-component coupled linear Fourier state; run `scripts/simulations/07_linear_mhd.jl` or the corresponding section of `main.jl` to generate CSVs. See [derivation and verification](notes/linear_mhd_methodology.md).
+
+### Project handover
+
+[handover.md](handover.md) is the structured briefing for future LLM collaborators: aims, architecture, design and numerical standards, current scope and development direction. Read it alongside the living textbook.
