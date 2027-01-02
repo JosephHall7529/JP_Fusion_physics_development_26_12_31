@@ -19,4 +19,4 @@ let last=proj(samples.at(-1).v);c.fillStyle='#c45b24';c.beginPath();c.arc(...las
 for(let j=0;j<2;j++){let y=110+190*j;line(d,[[48,y],[540,y]],'#a9bac7');line(d,[[48,y-70],[48,y+70]],'#a9bac7');d.fillStyle='#243746';d.font='15px system-ui';d.fillText(j?'Z':'R − R₀',48,y-80);line(d,samples.map(o=>[48+492*o.f/tau,y-70*r*(j?Math.sin(o.t):Math.cos(o.t))]),j?'#2478bd':'#c45b24',2);d.fillText('0',48,y+90);d.fillText('2πR₀',490,y+90)}
 }
 const player=OrbitPlayback.createPlayback({durationMs:8000,initial:1,onFrame:p=>{el('p').value=p;el('progress-value').value=Math.round(p*100)+'%';draw()},onState:playing=>{el('play').textContent=playing?'Pause':'Play';el('play').setAttribute('aria-pressed',String(playing))}});el('play').onclick=()=>player.toggle();el('restart').onclick=()=>{player.pause();player.seek(0);player.play()};el('p').oninput=()=>player.seek(+el('p').value);for(let id of ['r','n','az'])el(id).oninput=draw;draw();
-</script></body></html>
+</script><script src="../assets/figure-embed.js"></script></body></html>

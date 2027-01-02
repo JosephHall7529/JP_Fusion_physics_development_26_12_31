@@ -204,3 +204,123 @@ math[display=inline] { font-size: 1.05em; vertical-align: -0.07em }
   .textbook .equation-bridge { grid-template-columns: minmax(0,1fr); gap: 8px }
 }
 .lab input[type=file] { max-width: 100%; }
+
+/* Reader layer — typography and in-flow figures, rather than a dashboard catalog. */
+.textbook { background:#faf9f6; --ink:#23353e; --muted:#52636d; --line:#dce1de; --teal:#086c70; }
+.textbook > main { max-width:1420px; padding:0 32px 60px; }
+.reader-masthead { display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding:19px 0; margin-bottom:28px; }
+.reader-brand { font-size:1.04rem; font-weight:710; color:var(--ink); text-decoration:none; letter-spacing:-.02em; }
+.reader-contents-link { font-size:.88rem; font-weight:650; text-decoration:none; }
+.textbook .book-layout { grid-template-columns:235px minmax(0,1fr); gap:clamp(28px,4vw,70px); }
+.textbook .contents { background:transparent; border:0; border-right:1px solid var(--line); border-radius:0; padding:0 16px 16px 0; font-size:.84rem; top:22px; }
+.textbook .contents h2 { font-size:1.1rem; margin:0 0 6px; }
+.textbook .contents .hint { margin-bottom:16px; }
+.contents-home { display:block; font-weight:650; text-decoration:none; margin:12px 0 16px; }
+.contents-part { font-size:.74rem; font-weight:720; letter-spacing:.025em; color:var(--muted); margin:17px 0 4px; }
+.textbook .contents ol { margin:0 0 8px; padding-left:20px; }
+.textbook .contents li { padding:1px 0; margin:1px 0; }
+.textbook .contents li a { padding:5px 5px 5px 7px; }
+.textbook .contents a[aria-current=location] { color:#07545b; background:#e2eeea; box-shadow:inset 3px 0 #087678; font-weight:700; border-radius:2px; }
+.textbook .book-chapters { width:min(100%,1000px); min-width:0; }
+.textbook .chapter,.textbook .appendix,.textbook .book-cover { background:transparent; border:0; border-radius:0; padding:12px 0 48px; margin:0; }
+.textbook:not(.reader-enhanced) .chapter { border-top:1px solid var(--line); margin-top:32px; }
+.textbook .book-cover { padding-top:clamp(12px,4vw,48px); }
+.book-series { color:var(--teal-dark); font-size:.82rem; font-weight:650; letter-spacing:.045em; }
+.textbook .book-cover h1 { font-family:Georgia,"Times New Roman",serif; font-weight:500; line-height:1.03; font-size:clamp(2.7rem,5.5vw,5.4rem); letter-spacing:-.045em; margin:14px 0 18px; }
+.textbook .book-cover .book-subtitle { font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.2rem,2.1vw,1.65rem); line-height:1.4; max-width:34ch; color:#344e59; margin-bottom:25px; }
+.textbook .book-cover .cover-prose { font-family:Georgia,"Times New Roman",serif; color:var(--ink); font-size:1.12rem; line-height:1.76; max-width:65ch; }
+.cover-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:26px 0 30px; }
+.cover-actions a { font-size:.91rem; font-weight:650; }
+.read-start { display:inline-flex; gap:16px; align-items:center; padding:13px 20px; background:var(--teal-dark); color:#fff; border-radius:6px; text-decoration:none; }
+.read-start:hover { color:#fff; background:var(--teal); }
+.cover-path { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:20px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.cover-path a { display:flex; flex-direction:column; gap:5px; padding:15px 12px 15px 0; text-decoration:none; min-width:0; }
+.cover-path a + a { padding-left:12px; border-left:1px solid var(--line); }
+.cover-path strong { font-size:.94rem; color:var(--teal-dark); }
+.cover-path span { color:var(--muted); font-size:.78rem; line-height:1.5; }
+.textbook .chapter > h2 { font-family:Georgia,"Times New Roman",serif; font-weight:500; font-size:clamp(2rem,4vw,3.3rem); line-height:1.13; letter-spacing:-.035em; margin:8px 0 18px; }
+.textbook .chapter-question { font-size:1.08rem; color:#46636c; font-weight:600; line-height:1.55; max-width:68ch; margin:0 0 16px; }
+.textbook .reading-prose, .textbook .chapter > p:not([class]), .textbook .chapter-takeaway p { font-family:Georgia,"Times New Roman",serif; font-size:1.12rem; line-height:1.78; max-width:68ch; }
+.textbook .reading-prose { margin:0 0 18px; }
+.textbook .equation-bridge { background:transparent; border:0; border-radius:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); grid-template-columns:minmax(0,1fr); gap:5px; padding:18px 0; max-width:760px; margin:22px 0 30px; }
+.textbook .equation-visual math { font-size:clamp(1.25rem,2vw,1.55rem); margin:7px auto; }
+.textbook .equation-meaning { font-family:Georgia,"Times New Roman",serif; font-size:1.03rem; line-height:1.65; color:var(--ink); }
+.textbook .equation-meaning strong { display:inline; font-family:system-ui,sans-serif; font-size:.84rem; color:var(--teal-dark); font-weight:700; }
+.textbook .equation-meaning p { margin:5px 0 0; }
+.chapter-figures { display:block; }
+.reading-subsection { margin:38px 0 44px; }
+.reading-subsection h3 { font-family:Georgia,"Times New Roman",serif; font-weight:500; font-size:clamp(1.45rem,2.5vw,1.95rem); margin-bottom:10px; }
+.reading-subsection > .figure-caption { max-width:70ch; font-family:Georgia,"Times New Roman",serif; font-size:1.08rem; line-height:1.7; color:var(--ink); margin:0 0 16px; }
+.interactive-figure { margin:0; padding:0; background:#fff; border:1px solid #cad7d6; border-radius:8px; overflow:hidden; min-width:0; }
+.figure-heading { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; align-items:center; background:#f0f5f3; border-bottom:1px solid #d6e2de; padding:11px 15px; font-size:.82rem; font-weight:680; color:#31545a; }
+.figure-full { font-size:.79rem; text-decoration:none; color:var(--teal-dark); }
+.experiment-task { display:flex; align-items:baseline; gap:12px; padding:12px 15px; border-bottom:1px solid var(--line); color:#304c55; font-size:.92rem; line-height:1.6; }
+.experiment-task strong { color:var(--teal-dark); font-size:.81rem; white-space:nowrap; }
+.experiment-task p { margin:0; }
+.figure-viewport { min-width:0; padding:0; }
+.reader-enhanced .figure-viewport:not(.mounted) { min-height:300px; background:linear-gradient(180deg,#f9fbfa,#fff); }
+.textbook-frame { display:block; border:0; width:100%; min-width:0; background:white; }
+.figure-resources { margin:0; padding:0 15px; border-top:1px solid var(--line); font-size:.82rem; }
+.figure-resources .figure-links { border-top:0; margin:0 0 12px; padding:0; }
+.chapter-takeaway { border-left:3px solid #187d79; padding:4px 0 4px 16px; margin:30px 0; max-width:760px; }
+.chapter-takeaway h3 { font-size:.94rem; color:var(--teal-dark); margin:0 0 5px; letter-spacing:0; }
+.chapter-takeaway p { font-size:1.06rem!important; margin:0; }
+.textbook .status.planned { border-left:2px solid #bdc9c6; padding-left:10px; }
+.textbook .transition { border:0; padding:0; max-width:68ch; font-size:.94rem; margin:24px 0 12px; }
+.textbook .section-nav { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:20px 0 0; font-size:.92rem; }
+.textbook .section-nav a { text-decoration:none; font-weight:650; min-width:0; }
+.textbook .section-nav a:last-child { text-align:right; }
+.textbook .section-nav span { display:block; color:var(--muted); font-size:.78rem; font-weight:500; margin-bottom:3px; }
+
+/* Embedded views are figures, not a second page header or textbook. */
+body[data-textbook-embed] { width:100%; max-width:none; padding:12px!important; margin:0!important; background:white; font-size:14px; }
+body[data-textbook-embed].transport-lab > main { padding:0!important; max-width:none; }
+body[data-textbook-embed] .lab-heading,body[data-textbook-embed] .lab-nav,body[data-textbook-embed] .source-details,
+body[data-textbook-embed] .equation-bridge,body[data-textbook-embed] .embed-hidden { display:none!important; }
+body[data-textbook-embed] .card,body[data-textbook-embed] .panel,body[data-textbook-embed] .figure-card { padding:11px; border-radius:5px; }
+body[data-textbook-embed] h2 { font-size:1rem; margin-bottom:6px; }
+body[data-textbook-embed] .grid,body[data-textbook-embed] .panels,body[data-textbook-embed] .plot-grid { gap:9px; margin:9px 0; }
+body[data-textbook-embed] .controls,body[data-textbook-embed] .controls-grid { gap:9px; margin:9px 0; }
+body[data-textbook-embed] .stat b { font-size:1rem; }
+body[data-textbook-embed].orbit-lab .layout { display:block; }
+body[data-textbook-embed].orbit-lab .views { grid-template-columns:repeat(2,minmax(0,1fr)); }
+body[data-textbook-embed] .figure-control-disclosure { border:1px solid var(--line); border-radius:6px; padding:0 10px; margin:9px 0; }
+body[data-textbook-embed] .figure-control-disclosure > summary { padding:8px 0; }
+body[data-textbook-embed] .figure-control-disclosure > aside { border:0; padding:4px 0 10px; }
+body[data-textbook-embed] .figure-control-disclosure .slider { max-width:460px; }
+body[data-textbook-embed] .figure-control-disclosure .switch { display:block; }
+body[data-textbook-embed] .mode { margin:0 0 9px; }
+body[data-textbook-embed] .figure-diagnostics > section { margin:8px 0; }
+body[data-textbook-embed] .controls .card:only-child { grid-column:1/-1; }
+@media(max-width:900px) {
+  .textbook > main { padding:0 18px 34px; }
+  .textbook .book-layout { grid-template-columns:195px minmax(0,1fr); gap:24px; }
+  .cover-path { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cover-path a:nth-child(3) { border-left:0; padding-left:0; }
+  .cover-path a:nth-child(n+3) { border-top:1px solid var(--line); }
+}
+@media(max-width:700px) {
+  .textbook .book-layout { display:block; }
+  .textbook .contents { border:0; border-bottom:1px solid var(--line); padding:0 0 14px; max-height:none; position:static; }
+  .textbook.reader-enhanced:not([data-reader-page=book-cover]) .contents { display:none; }
+  .textbook .contents ol { columns:2; }
+  .textbook .book-chapters { width:100%; }
+  .reader-masthead { margin-bottom:16px; padding:13px 0; }
+  .reader-brand { font-size:.89rem; }
+  .experiment-task { display:block; }
+  .experiment-task p { margin-top:4px; }
+  .textbook .chapter > h2 { font-size:2.05rem; }
+  body[data-textbook-embed].orbit-lab .views { grid-template-columns:1fr; }
+}
+@media(max-width:440px) {
+  .textbook > main { padding:0 12px 28px; }
+  .textbook .contents ol { columns:1; }
+  body[data-textbook-embed] { padding:8px!important; }
+}
+.textbook .inline-equation { text-align:center; overflow-x:auto; margin:5px 0 18px; max-width:760px; padding:6px; color:#153f50; }
+.textbook .inline-equation math { font-size:clamp(1.13rem,1.8vw,1.38rem); margin:0 auto; }
+.reader-enhanced .figure-viewport:not(.mounted)::before { content:"Loading interactive figure…"; display:block; padding:16px; color:var(--muted); font-size:.84rem; }
+body[data-textbook-embed="diffusion"] .controls:has(#case),
+body[data-textbook-embed="distribution"] .controls:has(#case),
+body[data-textbook-embed="thermal-diffusion"] .controls:has(#case),
+body[data-textbook-embed="thermal-moments"] .controls:has(#case) { grid-template-columns:minmax(0,1fr); }

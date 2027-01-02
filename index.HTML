@@ -7,235 +7,262 @@
 <link rel="stylesheet" href="laboratory/assets/textbook.css">
 </head>
 <body class="textbook">
-<main id="top">
-<header>
-  <p class="eyebrow">Research laboratory · Living textbook</p>
-  <h1>Computational Fusion Physics</h1>
-  <p>From charged particle dynamics to turbulent energy transport and confinement. Connect physical assumptions, mathematical models, numerical implementations and experimental evidence.</p>
-  <div class="research-path" aria-label="Progression through the physics"><a href="#chapter-1">Particle motion</a><span aria-hidden="true">→</span><a href="#chapter-10">Radial diffusion</a><span aria-hidden="true">→</span><a href="#chapter-13">Energy flux</a><span aria-hidden="true">→</span><a href="#chapter-15">Confinement time</a></div>
-  <div class="quick"><h2>Open a laboratory</h2><div class="quick-links"><a href="laboratory/01_particle_dynamics/toroidal_orbit.html">Toroidal geometry</a><a href="laboratory/01_particle_dynamics/full_orbit.html">Orbit mechanisms &amp; full orbits</a><a href="laboratory/01_particle_dynamics/banana_orbit.html">Banana orbits</a><a href="laboratory/01_particle_dynamics/ensemble_transport.html">Particle ensembles</a><a href="laboratory/01_particle_dynamics/thermal_transport.html">Thermal transport</a></div></div>
-  <p class="status">Guiding-centre ensembles, Maxwellian energy sampling and Coulomb deflection implemented. Independent numerical reference executed; Julia runtime and experimental validation pending.</p>
-</header>
+<main id="top"><div class="reader-masthead"><a href="#top" class="reader-brand">Computational Fusion Physics</a><a href="#contents" class="reader-contents-link">Contents</a></div>
+
 <div class="book-layout"><nav class="contents" id="contents" aria-label="Chapter contents">
   <h2>Contents</h2>
-  <p class="hint">Bold chapters have a laboratory or related interactive figures.</p>
-  <ol><li class="available"><a href="#chapter-1">Charged particle dynamics</a></li>
-<li class="available"><a href="#chapter-2">Kinetic theory</a></li>
-<li><a href="#chapter-3">Fluid descriptions</a></li>
-<li><a href="#chapter-4">Linear plasma waves</a></li>
-<li><a href="#chapter-5">Linear MHD waves</a></li>
-<li><a href="#chapter-6">Nonlinear waves</a></li>
-<li class="available"><a href="#chapter-7">Tokamak equilibrium</a></li>
-<li><a href="#chapter-8">Macroscopic instabilities</a></li>
-<li><a href="#chapter-9">Classical transport</a></li>
-<li class="available"><a href="#chapter-10">Neoclassical transport</a></li>
-<li><a href="#chapter-11">Drift waves and microinstabilities</a></li>
-<li><a href="#chapter-12">Nonlinear turbulence</a></li>
-<li class="available"><a href="#chapter-13">Particle and heat fluxes</a></li>
-<li><a href="#chapter-14">Integrated transport</a></li>
-<li><a href="#chapter-15">Energy confinement time</a></li>
-<li><a href="#chapter-16">Experimental confinement scaling</a></li></ol>
+  <p class="hint">Chapters in teal contain interactive figures.</p>
+  <a class="contents-home" href="#top">Book overview</a><h3 class="contents-part">I · Foundations</h3><ol start="1"><li class="available"><a href="#chapter-1">Charged particle dynamics</a></li><li class="available"><a href="#chapter-2">Kinetic theory</a></li><li><a href="#chapter-3">Fluid descriptions</a></li></ol><h3 class="contents-part">II · Waves and equilibrium</h3><ol start="4"><li><a href="#chapter-4">Linear plasma waves</a></li><li><a href="#chapter-5">Linear MHD waves</a></li><li><a href="#chapter-6">Nonlinear waves</a></li><li class="available"><a href="#chapter-7">Tokamak equilibrium</a></li><li><a href="#chapter-8">Macroscopic instabilities</a></li></ol><h3 class="contents-part">III · Transport and turbulence</h3><ol start="9"><li><a href="#chapter-9">Classical transport</a></li><li class="available"><a href="#chapter-10">Neoclassical transport</a></li><li><a href="#chapter-11">Drift waves and microinstabilities</a></li><li><a href="#chapter-12">Nonlinear turbulence</a></li></ol><h3 class="contents-part">IV · Energy confinement</h3><ol start="13"><li class="available"><a href="#chapter-13">Particle and heat fluxes</a></li><li><a href="#chapter-14">Integrated transport</a></li><li><a href="#chapter-15">Energy confinement time</a></li><li><a href="#chapter-16">Experimental confinement scaling</a></li></ol>
   <p><a href="#literature">Literature</a> · <a href="#conventions">Reproducibility and running the Julia project</a></p>
 </nav>
-<div class="book-chapters"><section class="chapter" id="chapter-1">
+<div class="book-chapters"><header class="book-cover" id="book-cover">
+  <p class="book-series">Computational physics · Living textbook</p>
+  <h1>Computational<br>Fusion Physics</h1>
+  <p class="book-subtitle">From the motion of a charged particle to the energy confinement of a fusion plasma.</p>
+  <p class="cover-prose">A particle gyrates around a magnetic field line, drifts across the plasma, and eventually contributes to macroscopic transport. How do these microscopic processes determine how long a tokamak can retain its energy?</p>
+  <p class="cover-prose">We follow that question through sixteen chapters. The equations establish the physical model; interactive figures let you investigate its consequences. Numerical methods, code and validation accompany the text without interrupting the reading.</p>
+  <div class="cover-actions"><a class="read-start" href="#chapter-1">Start reading <span aria-hidden="true">→</span></a><a href="#chapter-15">Explore energy confinement</a></div>
+  <div class="cover-path"><a href="#chapter-1"><strong>Particle motion</strong><span>Orbit geometry and trapping</span></a><a href="#chapter-4"><strong>Collective motion</strong><span>Waves, MHD and instability</span></a><a href="#chapter-10"><strong>Transport</strong><span>From scattering to diffusion</span></a><a href="#chapter-15"><strong>Confinement</strong><span>Energy balance and scaling</span></a></div>
+  <p class="status">A work in progress: interactive particle and transport models are available. Wave, turbulence and confinement solvers are still planned.</p>
+  <details class="resources"><summary>Standalone laboratories</summary><div class="quick-links"><a href="laboratory/01_particle_dynamics/toroidal_orbit.html">Toroidal geometry</a><a href="laboratory/01_particle_dynamics/full_orbit.html">Orbit mechanisms</a><a href="laboratory/01_particle_dynamics/banana_orbit.html">Banana orbits</a><a href="laboratory/01_particle_dynamics/ensemble_transport.html">Particle ensembles</a><a href="laboratory/01_particle_dynamics/thermal_transport.html">Thermal transport</a></div></details>
+</header><section class="chapter" id="chapter-1">
   <p class="part">Part 1 — Foundations</p>
-  <h2>1. Charged particle dynamics</h2><p class="chapter-intro">Lorentz force, gyromotion and guiding-centre drifts.</p>
+  <h2>1. Charged particle dynamics</h2><p class="chapter-question">Why does a charged particle stay near a magnetic field line?</p><p class="reading-prose">Begin with a single particle. A magnetic field changes the direction of its velocity without directly doing work; an electric field can do work. The trajectory is our first bridge between the geometry of the tokamak and confinement.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="m dv/dt = q (E + v cross B)"><mrow><mi>m</mi><mfrac><mrow><mi>d</mi><mi mathvariant="bold">v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>q</mi><mrow><mo>(</mo><mi mathvariant="bold">E</mi><mo>+</mo><mi mathvariant="bold">v</mi><mo>×</mo><mi mathvariant="bold">B</mi><mo>)</mo></mrow></mrow></math></div><div class="equation-meaning"><strong>The force behind the orbit</strong><p>Charge <i>q</i>, mass <i>m</i> and the electric and magnetic fields determine acceleration. Gyromotion and drifts arise from this motion.</p></div></div>
-  <div class="lab-grid">
-<article class="lab-card">
-  <h3>Toroidal and straightened orbit geometry</h3>
-  <p>Trace a prescribed helix and compare the torus with its unwrapped coordinates. A geometric illustration, not a numerically integrated Lorentz orbit.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/toroidal_orbit.html">Open geometry demonstration <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/toroidal_orbit.html#figure-torus">3D tokamak</a><a class="figure-link" href="laboratory/01_particle_dynamics/toroidal_orbit.html#figure-unwrapped">Unwrapped torus</a></div>
-</article>
-<article class="lab-card">
-  <h3>Orbit mechanisms and full-particle dynamics</h3>
-  <p>Isolate parallel streaming, E × B, grad-B and curvature drifts. Compare combined and switch-off trajectories at matched times, then switch to the full Lorentz-force experiment.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/full_orbit.html">Open orbit mechanism laboratory <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-torus">Toroidal trajectories</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-unwrapped">Unwrapped motion</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-effects">Individual contributions</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-interaction">Interaction residual</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full">Full Lorentz orbit</a></div>
-</article>
-<article class="lab-card">
-  <h3>Magnetic trapping and banana orbits</h3>
-  <p>Vary pitch, speed and launch radius; observe mirror acceleration, drift and parallel velocity reversals.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/banana_orbit.html">Open simulation <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-torus">Toroidal orbit</a><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-poloidal">Poloidal section</a><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-parallel-velocity">Parallel velocity</a><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-unwrapped">Unwrapped motion</a></div>
-</article>
-<article class="lab-card">
-  <h3>Particle ensemble and radial spreading</h3>
-  <p>See individual particle motion give rise to statistical radial displacement and an inferred diffusion coefficient.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/ensemble_transport.html">Open simulation <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-torus">Sampled guiding centres</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-radial-moments">Radial displacement moments</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-collisionality">Collisionality scan</a></div>
-</article>
+  <div class="chapter-figures">
+<div class="reading-subsection"><h3>From a torus to a straightened trajectory</h3>
+<p class="figure-caption">The prescribed helix illustrates a coordinate transformation, not a Lorentz-force solution. The same point appears in both views.</p>
+<p class="figure-caption">Let φ be the toroidal angle and R₀ the major radius. The unfolded distance is <i>s = R₀φ</i>. Unwrapping changes the view, not the underlying three-dimensional path.</p>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/toroidal_orbit.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Sweep the helix radius and then the number of turns. Watch the orange radial and blue vertical traces change together. Rotate the 3D view without changing the physical path.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/toroidal_orbit.html?embed=1&amp;focus=geometry" data-frame-title="From a torus to a straightened trajectory"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/toroidal_orbit.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/toroidal_orbit.html#figure-torus">3D tokamak</a><a class="figure-link" href="laboratory/01_particle_dynamics/toroidal_orbit.html#figure-unwrapped">Unwrapped torus</a></div></details>
+</figure></div>
+<div class="reading-subsection"><h3>From force to drift</h3>
+<p class="figure-caption">The reduced toroidal model isolates terms in the guiding-centre velocity. The full Lorentz mode instead integrates the forces and allows the motion to emerge.</p>
+<p class="figure-caption">In a leading-order guiding-centre description we decompose velocity into a parallel component and drift contributions. The figure tests that decomposition, including how changing the radial location changes the subsequent motion.</p><div class="inline-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="guiding centre velocity equals parallel flow plus electric drift plus gradient B drift plus curvature drift"><mrow><msub><mi>v</mi><mi>gc</mi></msub><mo>=</mo><msub><mi>v</mi><mo>∥</mo></msub><mi mathvariant="bold">b</mi><mo>+</mo><msub><mi mathvariant="bold">v</mi><mrow><mi>E</mi><mo>×</mo><mi>B</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="bold">v</mi><mrow><mo>∇</mo><mi>B</mi></mrow></msub><mo>+</mo><msub><mi mathvariant="bold">v</mi><mi>κ</mi></msub></mrow></math></div>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/full_orbit.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Open the motion controls. Choose Parallel only; then add E × B, gradient-B and curvature separately. Compare the unwrapped displacements. With multiple terms enabled, inspect the interaction residual.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/full_orbit.html?embed=1&amp;focus=orbit" data-frame-title="From force to drift"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/full_orbit.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-torus">Toroidal trajectories</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-unwrapped">Unwrapped motion</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-effects">Individual contributions</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html#figure-interaction">Interaction residual</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full">Full Lorentz orbit</a></div></details>
+</figure></div>
+<div class="reading-subsection"><h3>Magnetic mirrors and trapped particles</h3>
+<p class="figure-caption">The poloidal projection and parallel-velocity trace reveal trapping. The standalone laboratory also retains the toroidal and unfolded views.</p>
+<p class="figure-caption">In a static field, the approximate conserved magnetic moment μ and total kinetic energy K constrain the motion. If B increases along the orbit, parallel kinetic energy can decrease to zero.</p><div class="inline-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="K = one half m v parallel squared plus mu B"><mrow><mi>K</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><msub><mi>v</mi><mo>∥</mo></msub><mn>2</mn></msup><mo>+</mo><mi>μ</mi><mi>B</mi></mrow></math></div>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/banana_orbit.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Set a small launch pitch and integrate. Increase pitch toward 75° and integrate again. Look for zero crossings in parallel velocity and the widening of the radial excursion.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/banana_orbit.html?embed=1&amp;focus=banana" data-frame-title="Magnetic mirrors and trapped particles"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/banana_orbit.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-torus">Toroidal orbit</a><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-poloidal">Poloidal section</a><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-parallel-velocity">Parallel velocity</a><a class="figure-link" href="laboratory/01_particle_dynamics/banana_orbit.html#figure-unwrapped">Unwrapped motion</a></div></details>
+</figure></div>
+<div class="reading-subsection"><h3>From one trajectory to an ensemble</h3>
+<p class="figure-caption">The displayed particles are a subset of a stored test-particle ensemble. The quantitative variance analysis is developed in Chapter 10.</p>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/ensemble_transport.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Play a collisionless case, then select a case with nonzero collisionality. Compare how the sampled guiding centres spread; do not infer diffusion merely from their apparent width.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/ensemble_transport.html?embed=1&amp;focus=trajectories" data-frame-title="From one trajectory to an ensemble"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/ensemble_transport.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-torus">Sampled guiding centres</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-radial-moments">Radial displacement moments</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-collisionality">Collisionality scan</a></div></details>
+</figure></div>
 </div><p class="status">Implementation available; orbit comparison browser-model and playback tests passed in Node; Julia numerical verification pending. The ensemble measurements are finite-time test-particle estimates.</p>
 <p>Compare exact uniform-field gyromotion with the Boris numerical solution. Energy conservation and phase convergence are distinct diagnostics. See Chen and Boris (1970); exact passages remain to be verified.</p>
 <details class="resources"><summary>Scripts, solver code, methodology &amp; tests</summary><div class="resource-body"><div class="resource-group"><h4>01 · Gyromotion and geometry</h4><p><a href="scripts/simulations/01_gyromotion.jl">Julia experiment</a> · <a href="src/Particles.jl">Particle solver</a> · <a href="src/ToroidalGeometry.jl">Coordinate mappings</a> · <a href="notes/01_particle_dynamics.md">Derivation</a> · <a href="test/gyromotion.jl">Orbit tests</a> · <a href="test/geometry.jl">Geometry tests</a></p></div>
 <div class="resource-group"><h4>02 · Full orbits, helical fields and drift</h4><p><a href="scripts/simulations/02_toroidal_full_orbit.jl">Julia SI experiment</a> · <a href="src/FullOrbit.jl">Full-orbit solver</a> · <a href="src/TokamakField.jl">Magnetic field solver</a> · <a href="src/GuidingCentre.jl">Reduced guiding-centre solver</a> · <a href="notes/full_orbit_methodology.md">Full-orbit methods</a> · <a href="notes/poloidal_field_methodology.md">Poloidal field methods</a> · <a href="notes/guiding_centre_methodology.md">Guiding-centre methods</a> · <a href="notes/mechanism_controls.md">Mechanism switches</a> · <a href="notes/physical_slider_conventions.md">Physical slider scales</a> · <a href="test/full_orbit.jl">Full-orbit tests</a> · <a href="test/tokamak_field.jl">Field tests</a> · <a href="test/guiding_centre.jl">Drift benchmarks</a> · <a href="test/orbit_laboratory.test.js">Orbit comparison and playback tests</a></p></div>
 <div class="resource-group"><h4>03 · Banana orbits</h4><p><a href="scripts/simulations/03_banana_orbit.jl">Julia SI experiment</a> · <a href="src/BananaOrbit.jl">Guiding-centre solver</a> · <a href="notes/banana_orbit_methodology.md">Numerical methodology</a> · <a href="test/banana_orbit.jl">Integrator tests</a></p></div>
 <div class="resource-group"><h4>04 · Particle ensembles</h4><p><a href="scripts/simulations/04_neoclassical_ensemble.jl">Julia collisionality sweep</a> · <a href="src/CollisionalEnsemble.jl">Threaded solver</a> · <a href="notes/neoclassical_ensemble_methodology.md">Diagnostic methods</a> · <a href="test/collisional_ensemble.jl">Scattering and fit tests</a></p></div><p class="output">The Julia scripts generate CSV trajectories and ensemble JSON under <code>data/simulated/</code>; the browser plots are available directly above. <a href="test/runtests.jl">Complete Julia test runner</a>.</p></div></details>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>Following the same orbit in multiple coordinate systems is a diagnostic choice; the coordinates do not change the underlying motion. Trapping and radial excursion are individual-particle effects, whereas transport requires an ensemble.</p></aside>
   <p class="transition">Establish particle motion before constructing distribution functions.</p>
-  <div class="section-nav"><a href="#chapter-2">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#top"><span>Previous</span>Book overview</a><a href="#chapter-2"><span>Next chapter</span>Kinetic theory</a></nav>
 </section>
 <section class="chapter" id="chapter-2">
   
-  <h2>2. Kinetic theory</h2><p class="chapter-intro">Vlasov equation, moments and collisions.</p>
+  <h2>2. Kinetic theory</h2><p class="chapter-question">How can we replace millions of orbits with a distribution?</p><p class="reading-prose">Instead of following one marker, describe the density of particles in position and velocity space. The kinetic equation expresses how that distribution evolves along trajectories and how collisions redistribute it. Its velocity moments give measurable quantities such as density.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="df/dt = C[f] along phase space characteristics"><mrow><mfrac><mrow><mi>D</mi><mi>f</mi></mrow><mrow><mi>D</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>C</mi><mo>[</mo><mi>f</mi><mo>]</mo><mo>,</mo><mi>n</mi><mo>=</mo><mo>∫</mo><mi>f</mi><mrow><msup><mi>d</mi><mn>3</mn></msup><mi>v</mi></mrow></mrow></math></div><div class="equation-meaning"><strong>From motion to a distribution</strong><p>The derivative follows phase-space trajectories; <i>C</i>[<i>f</i>] represents collisions. Integrating the velocity distribution gives density <i>n</i>. The current lab samples a Maxwellian rather than solving the full kinetic equation.</p></div></div>
-  <div class="lab-grid single">
-<article class="lab-card">
-  <h3>Maxwellian distribution and Lorentz test-particle scattering</h3>
-  <p>Explore how a Maxwellian population shares kinetic energy between energy bands and how the Coulomb deflection rate varies with speed.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/thermal_transport.html">Open simulation <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-distribution">Particle &amp; energy distribution</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-scattering">Energy-dependent scattering</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-measurements">Measurements by energy band</a></div>
-</article>
+  <div class="chapter-figures">
+<div class="reading-subsection"><h3>A thermal population</h3>
+<p class="figure-caption">A 3D Maxwellian population has a broad energy distribution; energetic particles contribute disproportionately to stored energy. The collision frequencies are drawn from the model's stored reference runs.</p>
+<p class="figure-caption">For kinetic energy E, define x = E/(k<sub>B</sub>T). The probability density in dimensionless energy is</p><div class="inline-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="p(x) = 2 sqrt(x) exp(-x) / sqrt(pi), x = E / k B T"><mrow><mrow><mi>p</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><msqrt><mi>x</mi></msqrt></mrow><msqrt><mi>π</mi></msqrt></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>,</mo><mi>x</mi><mo>=</mo><mfrac><mi>E</mi><mrow><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac></mrow></math></div>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/thermal_transport.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Compare particle share with stored energy share across the energy bands. Then compare a Coulomb scattering reference with the constant-frequency control.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/thermal_transport.html?embed=1&amp;focus=distribution" data-frame-title="A thermal population"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/thermal_transport.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-distribution">Particle &amp; energy distribution</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-scattering">Energy-dependent scattering</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-measurements">Measurements by energy band</a></div></details>
+</figure></div>
 </div><p class="status">Test-particle Maxwellian sampling and pitch-angle scattering implemented. Full kinetic and energy-changing operators planned.</p>
 <details class="resources"><summary>Scripts, solver code, methodology &amp; tests</summary><div class="resource-body"><div class="resource-group"><h4>05 · Thermal sampling and collisions</h4><p><a href="scripts/simulations/05_thermal_ensemble.jl">Julia thermal ensemble</a> · <a href="src/ThermalEnsemble.jl">Maxwellian sampler and scattering kernel</a> · <a href="notes/thermal_ensemble_methodology.md">Derivations and operator limits</a> · <a href="scripts/verification/reference_thermal.py">Independent reference</a> · <a href="test/thermal_ensemble.jl">Julia tests</a> · <a href="https://doi.org/10.1088/1361-6587/ad4740">Reduced kinetic method (2024), §2.1, Eqs. 5–6</a></p></div></div></details>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>The Maxwellian reference experiment samples a prescribed population and pitch-angle scattering; it does not yet solve the self-consistent Vlasov–collision system. Moving to a fluid description means taking moments of that population.</p></aside>
   <p class="transition">Velocity moments connect kinetic theory to fluid descriptions.</p>
-  <div class="section-nav"><a href="#chapter-3">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-1"><span>Previous chapter</span>Charged particle dynamics</a><a href="#chapter-3"><span>Next chapter</span>Fluid descriptions</a></nav>
 </section>
 <section class="chapter" id="chapter-3">
   
-  <h2>3. Fluid descriptions</h2><p class="chapter-intro">Continuity, momentum, pressure and closures.</p>
+  <h2>3. Fluid descriptions</h2><p class="chapter-question">What do we retain when we average over velocity?</p><p class="reading-prose">A fluid description replaces the velocity distribution by a few moments, including density, flow and pressure. Integrating a source-free kinetic equation over velocity gives the continuity relation: a local density can only change through net particle flow.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="partial n over partial t plus divergence of n u = zero"><mrow><mfrac><mrow><mo>∂</mo><mi>n</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>·</mo><mrow><mo>(</mo><mi>n</mi><mi mathvariant="bold">u</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math></div><div class="equation-meaning"><strong>Conservation of particles</strong><p>In a source-free fluid, changes in density are balanced by the divergence of particle flow. The fluid velocity <b>u</b> is a moment of the kinetic distribution.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>The continuity equation constrains density but does not close the system. The momentum and energy equations require pressure, stresses and heat-flux closure.</p></aside>
   <p class="transition">Fluid equations provide the basis for collective waves.</p>
-  <div class="section-nav"><a href="#chapter-4">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-2"><span>Previous chapter</span>Kinetic theory</a><a href="#chapter-4"><span>Next chapter</span>Linear plasma waves</a></nav>
 </section>
 <section class="chapter" id="chapter-4">
   <p class="part">Part 2 — Waves and instabilities</p>
-  <h2>4. Linear plasma waves</h2><p class="chapter-intro">Electrostatic and electromagnetic dispersion.</p>
+  <h2>4. Linear plasma waves</h2><p class="chapter-question">Why can a plasma support waves?</p><p class="reading-prose">A displaced electron population produces a restoring electric field. Linearising around an equilibrium turns the response into a dispersion relation: a connection between spatial scale and oscillation frequency. The warm Langmuir example below is a restricted starting point.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="omega squared = omega pe squared plus 3 k squared v te squared"><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><msup><msub><mi>ω</mi><mi>pe</mi></msub><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mi>k</mi><mn>2</mn></msup><msup><msub><mi>v</mi><mi>te</mi></msub><mn>2</mn></msup></mrow></math></div><div class="equation-meaning"><strong>Warm electrostatic waves</strong><p>The Langmuir-wave dispersion at small <i>kλ</i><sub>D</sub> in an unmagnetized plasma with stationary ions. Here <i>v</i><sub>te</sub> = √(k<sub>B</sub>T<sub>e</sub>/m<sub>e</sub>); the plasma frequency sets the long-wavelength limit.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>The small-k Langmuir dispersion predicts a long-wavelength frequency close to the electron plasma frequency. We have not yet implemented the wave solver.</p></aside>
   <p class="transition">The low-frequency limit motivates MHD.</p>
-  <div class="section-nav"><a href="#chapter-5">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-3"><span>Previous chapter</span>Fluid descriptions</a><a href="#chapter-5"><span>Next chapter</span>Linear MHD waves</a></nav>
 </section>
 <section class="chapter" id="chapter-5">
   
-  <h2>5. Linear MHD waves</h2><p class="chapter-intro">Alfvén and magnetosonic modes.</p>
+  <h2>5. Linear MHD waves</h2><p class="chapter-question">How does the magnetic field act like an elastic medium?</p><p class="reading-prose">At low enough frequencies and long enough wavelengths, the ideal MHD description links magnetic tension to bulk plasma inertia. A shear Alfvén perturbation propagates along the background field; more general angles also support magnetosonic modes.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="omega squared = k parallel squared v A squared"><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><msup><msub><mi>k</mi><mo>∥</mo></msub><mn>2</mn></msup><msup><msub><mi>v</mi><mi>A</mi></msub><mn>2</mn></msup></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="v A equals B over square root mu zero rho m"><mrow><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mfrac><mi>B</mi><msqrt><mrow><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>ρ</mi><mi>m</mi></msub></mrow></msqrt></mfrac></mrow></math></div><div class="equation-meaning"><strong>Shear Alfvén wave</strong><p>In uniform ideal MHD, the magnetic field supplies tension and mass density ρ<sub>m</sub> supplies inertia. Propagation depends on the parallel component of the wavevector.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>For a uniform field and mass density, the shear Alfvén speed rises with B and falls with the square root of density. A dispersion benchmark will precede the full MHD solver.</p></aside>
   <p class="transition">Finite amplitudes introduce nonlinear coupling.</p>
-  <div class="section-nav"><a href="#chapter-6">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-4"><span>Previous chapter</span>Linear plasma waves</a><a href="#chapter-6"><span>Next chapter</span>Nonlinear waves</a></nav>
 </section>
 <section class="chapter" id="chapter-6">
   
-  <h2>6. Nonlinear waves</h2><p class="chapter-intro">Steepening, coupling and shocks.</p>
+  <h2>6. Nonlinear waves</h2><p class="chapter-question">When does the wave itself modify how it propagates?</p><p class="reading-prose">Linear theory permits independent superposition at infinitesimal amplitude. At finite amplitude, the background experienced by a wave changes. An elementary nonlinear advection model illustrates steepening before we introduce the full MHD coupling.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="partial u over partial t plus u partial u over partial x equals zero"><mrow><mfrac><mrow><mo>∂</mo><mi>u</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mi>u</mi><mfrac><mrow><mo>∂</mo><mi>u</mi></mrow><mrow><mo>∂</mo><mi>x</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math></div><div class="equation-meaning"><strong>Why waves steepen</strong><p>The inviscid Burgers equation is a minimal nonlinear model, not the full MHD equations. Larger values of <i>u</i> propagate faster, allowing a waveform to steepen.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>In the elementary model, faster parts of a profile can overtake slower parts. A shock or steep front requires additional physics or an appropriate numerical treatment.</p></aside>
   <p class="transition">Magnetic geometry determines how these phenomena appear in tokamaks.</p>
-  <div class="section-nav"><a href="#chapter-7">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-5"><span>Previous chapter</span>Linear MHD waves</a><a href="#chapter-7"><span>Next chapter</span>Tokamak equilibrium</a></nav>
 </section>
 <section class="chapter" id="chapter-7">
   
-  <h2>7. Tokamak equilibrium</h2><p class="chapter-intro">Flux surfaces and Grad–Shafranov equation.</p>
+  <h2>7. Tokamak equilibrium</h2><p class="chapter-question">How does the tokamak twist its magnetic field lines?</p><p class="reading-prose">A toroidal component keeps field lines circulating around the machine, while a poloidal component makes them spiral around a flux surface. The safety factor measures this winding. Prescribed circular surfaces let us study the geometry before solving force balance.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="q(r) = delta phi divided by 2 pi for one poloidal revolution"><mrow><mrow><mi>q</mi><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mo>Δ</mo><mi>φ</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></mrow></math></div><div class="equation-meaning"><strong>How tightly a field line winds</strong><p>The safety factor is the number of toroidal turns per poloidal revolution. The circular-field lab prescribes this winding; a self-consistent Grad–Shafranov equilibrium is not yet solved.</p></div></div>
-  <div class="lab-grid single">
-<article class="lab-card">
-  <h3>Helical magnetic field and circular flux surfaces</h3>
-  <p>Explore the prescribed helical field and its safety factor. This is a geometry demonstration, not a Grad–Shafranov equilibrium calculation.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel">Open field-line laboratory <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel#figure-torus">Helical field lines</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel#figure-unwrapped">Unwrapped coordinates</a></div>
-</article>
+  <div class="chapter-figures">
+<div class="reading-subsection"><h3>Helical fields and the safety factor</h3>
+<p class="figure-caption">The safety factor is the number of toroidal turns per poloidal revolution. The experiment isolates the geometry; the Grad–Shafranov equilibrium solver remains planned.</p>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Open the field controls, enable helical field lines and vary the central or edge safety factor. Compare how winding changes with q. This is a prescribed field, not a computed pressure equilibrium.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel&amp;embed=1&amp;focus=helical" data-frame-title="Helical fields and the safety factor"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel#figure-torus">Helical field lines</a><a class="figure-link" href="laboratory/01_particle_dynamics/full_orbit.html?mode=full&amp;field=hel#figure-unwrapped">Unwrapped coordinates</a></div></details>
+</figure></div>
 </div><p class="status">Prescribed circular field available. Self-consistent force-balanced equilibrium remains planned.</p>
 <details class="resources"><summary>Scripts, solver code, methodology &amp; tests</summary><div class="resource-body"><div class="resource-group"><h4>Prescribed magnetic geometry</h4><p><a href="src/TokamakField.jl">Field-line solver</a> · <a href="notes/poloidal_field_methodology.md">Field derivation</a> · <a href="scripts/simulations/02_toroidal_full_orbit.jl">SI full-orbit script</a> · <a href="test/tokamak_field.jl">Divergence and safety-factor tests</a></p></div></div></details>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>Field-line winding and equilibrium force balance are different problems. A geometrically plausible field is not automatically a self-consistent equilibrium.</p></aside>
   <p class="transition">Equilibria provide the background for stability analysis.</p>
-  <div class="section-nav"><a href="#chapter-8">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-6"><span>Previous chapter</span>Nonlinear waves</a><a href="#chapter-8"><span>Next chapter</span>Macroscopic instabilities</a></nav>
 </section>
 <section class="chapter" id="chapter-8">
   
-  <h2>8. Macroscopic instabilities</h2><p class="chapter-intro">Ideal and resistive MHD stability.</p>
+  <h2>8. Macroscopic instabilities</h2><p class="chapter-question">When does a perturbation grow rather than oscillate?</p><p class="reading-prose">An equilibrium can support stable oscillations or unstable disturbances. Use a complex frequency to separate oscillation from growth; the ideal and resistive stability problems ultimately require the equilibrium and boundary conditions.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="omega = omega r plus i gamma; gamma greater than zero"><mrow><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mi>r</mi></msub><mo>+</mo><mi>i</mi><mi>γ</mi><mo>,</mo><mi>γ</mi><mo>&gt;</mo><mn>0</mn></mrow></math></div><div class="equation-meaning"><strong>Growth versus oscillation</strong><p>For a linear perturbation proportional to exp(−iωt), γ &gt; 0 means exponential growth. The real part ω<sub>r</sub> sets the oscillation frequency.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>With the stated time convention, a positive growth rate amplifies a perturbation. Calculating that growth rate is the task of the future stability solver.</p></aside>
   <p class="transition">Collisions and geometry also determine cross-field transport.</p>
-  <div class="section-nav"><a href="#chapter-9">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-7"><span>Previous chapter</span>Tokamak equilibrium</a><a href="#chapter-9"><span>Next chapter</span>Classical transport</a></nav>
 </section>
 <section class="chapter" id="chapter-9">
   <p class="part">Part 3 — Transport and turbulence</p>
-  <h2>9. Classical transport</h2><p class="chapter-intro">Collisional diffusion and heat conduction.</p>
+  <h2>9. Classical transport</h2><p class="chapter-question">What can collisions do even in a simple magnetic field?</p><p class="reading-prose">A magnetised particle gyrates while collisions change its velocity. Changes to the gyro-orbit centre can produce cross-field spreading. A random-walk estimate introduces the relevant microscopic scale before toroidal trapping changes the picture.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="D perpendicular scales as rho L squared nu"><mrow><msub><mi>D</mi><mo>⊥</mo></msub><mo>∼</mo><msup><msub><mi>ρ</mi><mi>L</mi></msub><mn>2</mn></msup><mi>ν</mi></mrow></math></div><div class="equation-meaning"><strong>A collisional random walk</strong><p>In the strongly magnetized limit, a step at the Larmor-radius scale ρ<sub>L</sub>, repeated at a collision rate ν, motivates a cross-field diffusion scale. This is a scaling, not a complete transport closure.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>The classical step scale is the gyro-radius; toroidal trapped-particle orbits introduce larger excursions. Their effect depends on collision rates and orbit geometry.</p></aside>
   <p class="transition">Toroidal geometry modifies classical predictions.</p>
-  <div class="section-nav"><a href="#chapter-10">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-8"><span>Previous chapter</span>Macroscopic instabilities</a><a href="#chapter-10"><span>Next chapter</span>Neoclassical transport</a></nav>
 </section>
 <section class="chapter" id="chapter-10">
   
-  <h2>10. Neoclassical transport</h2><p class="chapter-intro">Trapped particles and collisionality regimes.</p>
+  <h2>10. Neoclassical transport</h2><p class="chapter-question">How does reversible orbit motion become radial transport?</p><p class="reading-prose">A banana orbit can make a large radial excursion and still return to its starting surface. Collisions change pitch and orbit history, potentially decorrelating these excursions. We need an ensemble measurement that distinguishes systematic displacement, reversible motion and genuine spreading.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="D r equals one half slope of variance of delta r"><mrow><msub><mi>D</mi><mi>r</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mrow><mi>d</mi><mrow><mi>Var</mi><mrow><mo>(</mo><mo>Δ</mo><mi>r</mi><mo>)</mo></mrow></mrow></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></math></div><div class="equation-meaning"><strong>Measure spreading, not just motion</strong><p>The fitted slope of centered radial variance estimates diffusivity. A finite-time slope can be nonzero even for reversible banana excursions; convergence and collisionless controls matter.</p></div></div>
-  <div class="lab-grid">
-<article class="lab-card">
-  <h3>Monoenergetic ensemble and collisionality scan</h3>
-  <p>Compare six independent NumPy reference cases; inspect radial moments, adjustable fit windows and batch uncertainty. Load Julia JSON to examine your own calculation.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/ensemble_transport.html">Open simulation <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-torus">Particle trajectories</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-radial-moments">Radial variance &amp; MSD</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-collisionality">Diffusivity vs collisionality</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-fit-summary">Fit diagnostics</a></div>
-</article>
-<article class="lab-card">
-  <h3>Thermal ensembles and energy-dependent scattering</h3>
-  <p>Compare Coulomb and constant-rate cases; examine how radial transport varies with energy and how the energy weighting changes its interpretation.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/thermal_transport.html">Open simulation <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-torus">Thermal trajectories</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-diffusion">Conditional D(E)</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-radial-moments">Variance by energy</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-thermal-moments">Thermal convolution</a></div>
-</article>
+  <div class="chapter-figures">
+<div class="reading-subsection"><h3>Measuring radial diffusion</h3>
+<p class="figure-caption">The diffusion estimate is half the fitted slope of the centred variance. A short fit can mistake reversible orbital excursions for spreading; diagnostic warnings and batch uncertainty matter.</p>
+<p class="figure-caption">The case selector uses the normalised collisionality ν*. This compares scattering with the orbital timescale; ε = r₀/R₀, q is the safety factor, and v the particle speed.</p><div class="inline-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="nu star equals nu q R0 over epsilon to the three halves v"><mrow><msup><mi>ν</mi><mo>*</mo></msup><mo>=</mo><mfrac><mrow><mi>ν</mi><mi>q</mi><msub><mi>R</mi><mn>0</mn></msub></mrow><mrow><msup><mi>ε</mi><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mi>v</mi></mrow></mfrac></mrow></math></div>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/ensemble_transport.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Select the collisionless case and change the fit start and end. Then choose a collisional case. Compare the centred variance, mean-square displacement and fit diagnostics.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/ensemble_transport.html?embed=1&amp;focus=diffusion" data-frame-title="Measuring radial diffusion"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/ensemble_transport.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-torus">Particle trajectories</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-radial-moments">Radial variance &amp; MSD</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-collisionality">Diffusivity vs collisionality</a><a class="figure-link" href="laboratory/01_particle_dynamics/ensemble_transport.html#figure-fit-summary">Fit diagnostics</a></div></details>
+</figure></div>
+<div class="reading-subsection"><h3>Energy dependence of spreading</h3>
+<p class="figure-caption">Each energy band has a fitted finite-time slope. Signed estimates and warnings are retained rather than silently interpreted as positive physical transport coefficients.</p>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/thermal_transport.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Compare Coulomb scattering with the constant-rate reference. Change the fit window and inspect the conditional diffusion estimates and their error bars.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/thermal_transport.html?embed=1&amp;focus=thermal-diffusion" data-frame-title="Energy dependence of spreading"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/thermal_transport.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-torus">Thermal trajectories</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-diffusion">Conditional D(E)</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-radial-moments">Variance by energy</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-thermal-moments">Thermal convolution</a></div></details>
+</figure></div>
 </div>
 <p class="status">Independent reference runs available; Julia runtime verification and converged transport benchmarks pending.</p>
 <p>A finite radial variance slope can exist without collisions. Energy-weighted spreading is not heat conductivity; establish a diffusive window before interpreting local D as a transport coefficient, and introduce appropriate thermal physics before computing χ or τ<sub>E</sub>.</p>
 <details class="next-work"><summary>Further experiments and validation</summary><p>Longer low-collisionality runs, timestep and ensemble-size convergence, comparison with analytical transport closures, energy-changing collisions and controlled gradient response. Experimental validation pending.</p></details>
 <details class="resources"><summary>Scripts, solver code, methodology &amp; tests</summary><div class="resource-body"><div class="resource-group"><h4>04 · Monoenergetic collisionality scan</h4><p><a href="scripts/simulations/04_neoclassical_ensemble.jl">Julia sweep / export</a> · <a href="src/CollisionalEnsemble.jl">Threaded solver and transport fits</a> · <a href="scripts/verification/reference_ensemble.py">Independent NumPy reference</a> · <a href="laboratory/01_particle_dynamics/ensemble_analysis.js">Browser fit implementation</a> · <a href="notes/neoclassical_ensemble_methodology.md">Methods and screening criteria</a> · <a href="test/collisional_ensemble.jl">Julia tests</a> · <a href="https://infoscience.epfl.ch/server/api/core/bitstreams/9ff7927d-979b-4966-9fd3-e9abf6c55687/content#page=48">EPFL thesis, Ch. 3, Fig. 3.1 &amp; Eq. 3.5</a></p></div>
 <div class="resource-group"><h4>05 · Maxwellian thermal ensembles</h4><p><a href="scripts/simulations/05_thermal_ensemble.jl">Julia run script</a> · <a href="src/ThermalEnsemble.jl">Sampling, deflection kernel and moments</a> · <a href="scripts/verification/reference_thermal.py">Independent NumPy reference</a> · <a href="laboratory/01_particle_dynamics/thermal_analysis.js">Browser energy-bin analysis</a> · <a href="notes/thermal_ensemble_methodology.md">Derivations and measured reference data</a> · <a href="test/thermal_ensemble.jl">Julia tests</a> · <a href="test/thermal_analysis.js">Node convolution tests</a> · <a href="https://doi.org/10.1088/1361-6587/ad4740">Reduced kinetic method (2024), §2.1, Eqs. 5–6</a></p></div><p class="output">Reference data are bundled in the laboratories. The Julia scripts export CSV moments and <code>ensemble.json</code> or <code>thermal_ensemble.json</code>; load the corresponding JSON in the laboratory.</p></div></details>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>An orbit width is not a diffusivity. Time-scale separation, fit stability, adequate particles and appropriate boundary treatment must be established before drawing a transport conclusion.</p></aside>
   <p class="transition">Residual anomalous transport motivates microinstabilities.</p>
-  <div class="section-nav"><a href="#chapter-11">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-9"><span>Previous chapter</span>Classical transport</a><a href="#chapter-11"><span>Next chapter</span>Drift waves and microinstabilities</a></nav>
 </section>
 <section class="chapter" id="chapter-11">
   
-  <h2>11. Drift waves and microinstabilities</h2><p class="chapter-intro">Drift waves, ITG, TEM and ETG.</p>
+  <h2>11. Drift waves and microinstabilities</h2><p class="chapter-question">Why can gradients drive fluctuations?</p><p class="reading-prose">A plasma with a radial density or temperature gradient contains free energy. Diamagnetic frequency scales help organise drift-wave physics, but a growth rate requires a dynamical response, not simply the existence of a gradient.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="magnitude of omega star s equals magnitude k y times T s over absolute q s B L n"><mrow><mrow><mo>|</mo><msub><mi>ω</mi><mrow><mo>*</mo><mi>s</mi></mrow></msub><mo>|</mo></mrow><mo>=</mo><mfrac><mrow><mrow><mo>|</mo><msub><mi>k</mi><mi>y</mi></msub><mo>|</mo></mrow><msub><mi>T</mi><mi>s</mi></msub></mrow><mrow><mrow><mo>|</mo><msub><mi>q</mi><mi>s</mi></msub><mo>|</mo></mrow><mi>B</mi><msub><mi>L</mi><mi>n</mi></msub></mrow></mfrac></mrow></math></div><div class="equation-meaning"><strong>A diamagnetic frequency scale</strong><p>For a local slab density gradient, <i>L</i><sub>n</sub> is its scale length and <i>T</i><sub>s</sub> is temperature in energy units. The drift-wave scale is not itself a growth-rate prediction.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>The diamagnetic scale is not proof of instability. A linear dispersion model must account for the species response and geometry before a growth rate can be interpreted.</p></aside>
   <p class="transition">Linear growth rates motivate nonlinear saturation studies.</p>
-  <div class="section-nav"><a href="#chapter-12">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-10"><span>Previous chapter</span>Neoclassical transport</a><a href="#chapter-12"><span>Next chapter</span>Nonlinear turbulence</a></nav>
 </section>
 <section class="chapter" id="chapter-12">
   
-  <h2>12. Nonlinear turbulence</h2><p class="chapter-intro">Mode coupling, zonal flows and saturation.</p>
+  <h2>12. Nonlinear turbulence</h2><p class="chapter-question">Why are linear growth rates not enough to determine flux?</p><p class="reading-prose">Growing modes interact at finite amplitude, transfer energy between scales and can saturate. The radial flux depends on the relationship between fluctuations rather than their amplitude alone.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Gamma turbulent equals mean delta n times delta v r"><mrow><msub><mi>Γ</mi><mi>turb</mi></msub><mo>=</mo><mrow><mo>⟨</mo><mo>δ</mo><mi>n</mi><mo>δ</mo><msub><mi>v</mi><mi>r</mi></msub><mo>⟩</mo></mrow></mrow></math></div><div class="equation-meaning"><strong>Fluctuations create transport</strong><p>A radial particle flux requires a correlation between density fluctuations and radial velocity fluctuations, averaged over the chosen time or spatial window.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>The correlated part of the fluctuations matters for net transport. The nonlinear turbulence solver and validated flux calculation remain future work.</p></aside>
   <p class="transition">Correlations determine turbulent fluxes.</p>
-  <div class="section-nav"><a href="#chapter-13">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-11"><span>Previous chapter</span>Drift waves and microinstabilities</a><a href="#chapter-13"><span>Next chapter</span>Particle and heat fluxes</a></nav>
 </section>
 <section class="chapter" id="chapter-13">
   <p class="part">Part 4 — Energy confinement</p>
-  <h2>13. Particle and heat fluxes</h2><p class="chapter-intro">Flux diagnostics and transport coefficients.</p>
+  <h2>13. Particle and heat fluxes</h2><p class="chapter-question">How does particle motion turn into energy transport?</p><p class="reading-prose">The particles that move radially do not all carry the same energy. We must weight their motion by the distribution and kinetic energy, then distinguish a candidate diffusive response from an actual flux measurement.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="radial kinetic energy flux equals integral E v r f d cubed v"><mrow><msub><mi>Q</mi><mi>E,r</mi></msub><mo>=</mo><mo>∫</mo><mi>E</mi><msub><mi>v</mi><mi>r</mi></msub><mi>f</mi><msup><mi>d</mi><mn>3</mn></msup><mi>v</mi></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="L j equals mean x to power j D(x), j = 0,1,2"><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>=</mo><mrow><mo>⟨</mo><msup><mi>x</mi><mi>j</mi></msup><mrow><mi>D</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>⟩</mo></mrow><mo>,</mo><mi>j</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></math></div><div class="equation-meaning"><strong>From radial velocity to energy flux</strong><p>The first expression weights radial particle motion by its kinetic energy E. The lab computes L<sub>j</sub> moments of conditional spreading instead, with x = E/(k<sub>B</sub>T). They motivate a gradient response, but do not measure energy flux or conductive heat diffusivity.</p></div></div>
-  <div class="lab-grid single">
-<article class="lab-card">
-  <h3>Energy-resolved spreading and candidate flux response</h3>
-  <p>Inspect particle- and energy-weighted diffusion and the Maxwellian energy moments L₀, L₁ and L₂. The calculation illustrates a local diffusion-only gradient response, not measured heat flux.</p>
-  <a class="launch" href="laboratory/01_particle_dynamics/thermal_transport.html">Open energy transport laboratory <span aria-hidden="true">→</span></a>
-  <div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-distribution">Stored energy shares</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-diffusion">Diffusion by energy</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-thermal-moments">Particle- &amp; energy-weighted moments</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-measurements">Energy-resolved measurements</a></div>
-</article>
+  <div class="chapter-figures">
+<div class="reading-subsection"><h3>Weighting motion by the energy carried</h3>
+<p class="figure-caption">The conditional D(E) fits motivate a local gradient response. The moments are not an imposed-gradient measurement of heat flux or thermal diffusivity.</p>
+<figure class="interactive-figure" data-interactive-figure>
+  <div class="figure-heading"><span>Interactive figure</span><a class="figure-full" href="laboratory/01_particle_dynamics/thermal_transport.html">Open full laboratory ↗</a></div>
+  <div class="experiment-task"><strong>Investigate</strong><p>Use the case selector and fit window to inspect L₀, L₁ and L₂. Compare particle-weighted and energy-weighted spreading; notice they need not coincide.</p></div>
+  <div class="figure-viewport" data-frame-src="laboratory/01_particle_dynamics/thermal_transport.html?embed=1&amp;focus=thermal-moments" data-frame-title="Weighting motion by the energy carried"><noscript><p>JavaScript is required for the interactive figure. <a href="laboratory/01_particle_dynamics/thermal_transport.html">Open the standalone laboratory</a>.</p></noscript></div>
+  <details class="figure-resources"><summary>Individual plots and diagnostics</summary><div class="figure-links"><span class="figure-label">Figures</span><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-distribution">Stored energy shares</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-diffusion">Diffusion by energy</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-thermal-moments">Particle- &amp; energy-weighted moments</a><a class="figure-link" href="laboratory/01_particle_dynamics/thermal_transport.html#figure-energy-measurements">Energy-resolved measurements</a></div></details>
+</figure></div>
 </div><p class="status">Preliminary convolution available. Measured gradients, ambipolar transport and conductive heat flux remain future work.</p>
 <details class="resources"><summary>Scripts, solver code, methodology &amp; tests</summary><div class="resource-body"><div class="resource-group"><h4>Thermal moments and candidate flux response</h4><p><a href="scripts/simulations/05_thermal_ensemble.jl">Julia run script</a> · <a href="src/ThermalEnsemble.jl">L₀, L₁, L₂ calculation</a> · <a href="notes/thermal_ensemble_methodology.md">Local Maxwellian convolution derivation</a> · <a href="test/thermal_ensemble.jl">Julia tests</a> · <a href="test/thermal_analysis.js">Convolution verification</a></p></div></div></details>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>Energy-weighted test-particle spreading is not the same as conductive heat diffusivity. A self-consistent transport or controlled-gradient experiment must establish the flux response.</p></aside>
   <p class="transition">Flux closures enter radial transport equations.</p>
-  <div class="section-nav"><a href="#chapter-14">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-12"><span>Previous chapter</span>Nonlinear turbulence</a><a href="#chapter-14"><span>Next chapter</span>Integrated transport</a></nav>
 </section>
 <section class="chapter" id="chapter-14">
   
-  <h2>14. Integrated transport</h2><p class="chapter-intro">Radial energy balance and profile evolution.</p>
+  <h2>14. Integrated transport</h2><p class="chapter-question">How does local transport evolve an entire plasma profile?</p><p class="reading-prose">A flux at one radius removes energy from neighbouring regions and deposits it elsewhere. Geometry determines the volume associated with each radial interval. An integrated model must balance sources, radial flux and time evolution consistently.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="partial w over partial t plus one over V prime times partial over partial r of V prime Q r equals S w"><mrow><mfrac><mrow><mo>∂</mo><mi>w</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>V</mi><mo>′</mo></mrow></mfrac><mfrac><mo>∂</mo><mrow><mo>∂</mo><mi>r</mi></mrow></mfrac><mrow><mo>(</mo><mi>V</mi><mo>′</mo><msub><mi>Q</mi><mi>r</mi></msub><mo>)</mo></mrow><mo>=</mo><msub><mi>S</mi><mi>w</mi></msub></mrow></math></div><div class="equation-meaning"><strong>Evolve the energy profile</strong><p>In a flux-surface-averaged radial model, <i>w</i> is energy density, V′ is volume per unit radial coordinate, Q<sub>r</sub> is the flux-surface average of the energy flux projected along ∇r, and S<sub>w</sub> is net volumetric source.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>A radial energy-balance solver must be conservative and close the boundary and source terms. Without those ingredients, a local diffusion estimate cannot be turned into a global confinement prediction.</p></aside>
   <p class="transition">Integrated energy balance defines confinement time.</p>
-  <div class="section-nav"><a href="#chapter-15">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-13"><span>Previous chapter</span>Particle and heat fluxes</a><a href="#chapter-15"><span>Next chapter</span>Energy confinement time</a></nav>
 </section>
 <section class="chapter" id="chapter-15">
   
-  <h2>15. Energy confinement time</h2><p class="chapter-intro">Stored energy, losses and transient balance.</p>
+  <h2>15. Energy confinement time</h2><p class="chapter-question">What makes energy confinement a global observable?</p><p class="reading-prose">The energy confinement time measures stored thermal energy relative to net loss power. In a transient experiment the stored energy can change, so absorbed heating alone need not equal losses. This is the observable we ultimately want to connect to the earlier transport mechanisms.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="tau E = W / P loss = W / (P abs - dW/dt)"><mrow><msub><mi>τ</mi><mi>E</mi></msub><mo>=</mo><mfrac><mi>W</mi><msub><mi>P</mi><mi>loss</mi></msub></mfrac><mo>=</mo><mfrac><mi>W</mi><mrow><msub><mi>P</mi><mi>abs</mi></msub><mo>−</mo><mfrac><mrow><mi>d</mi><mi>W</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow></mfrac></mrow></math></div><div class="equation-meaning"><strong>The confinement observable</strong><p>Stored thermal energy <i>W</i> divided by loss power. With a consistent balance, P<sub>abs</sub> is absorbed heating and dW/dt corrects for transients. In steady state τ<sub>E</sub> = W/P<sub>abs</sub>.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>In steady state, absorbed heating balances total loss power under the chosen energy accounting. In a transient, retain the change in stored energy before interpreting the inferred confinement time.</p></aside>
   <p class="transition">Predictions can be tested against experimental scaling.</p>
-  <div class="section-nav"><a href="#chapter-16">Next chapter →</a><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-14"><span>Previous chapter</span>Integrated transport</a><a href="#chapter-16"><span>Next chapter</span>Experimental confinement scaling</a></nav>
 </section>
 <section class="chapter" id="chapter-16">
   
-  <h2>16. Experimental confinement scaling</h2><p class="chapter-intro">Dimensionless scaling and global databases.</p>
+  <h2>16. Experimental confinement scaling</h2><p class="chapter-question">How can we compare different tokamaks?</p><p class="reading-prose">An experimentally inferred confinement law summarises trends across machine and plasma parameters. A power-law fit is a useful description, but its coefficients are statistical estimates rather than direct measurements of individual transport mechanisms.</p>
   <div class="equation-bridge"><div class="equation-visual"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="tau E = C product over j of X j to alpha j"><mrow><msub><mi>τ</mi><mi>E</mi></msub><mo>=</mo><mi>C</mi><munder><mo>∏</mo><mi>j</mi></munder><msup><msub><mi>X</mi><mi>j</mi></msub><msub><mi>α</mi><mi>j</mi></msub></msup></mrow></math></div><div class="equation-meaning"><strong>Connect predictions to experiments</strong><p>A power-law model relates confinement to measured machine and plasma parameters X<sub>j</sub>. The exponents α<sub>j</sub> can be estimated from global databases, including the machine-size exponent.</p></div></div>
   <p class="status planned">Planned — no simulation or figure available yet.</p>
+  <aside class="chapter-takeaway"><h3>What to take away</h3><p>A regression exponent is an empirical scaling within its dataset and statistical assumptions. Compare prediction and uncertainty to physical models before interpreting it as a causal transport law.</p></aside>
   <p class="transition">Compare models against measured confinement and quantify uncertainty.</p>
-  <div class="section-nav"><a href="#contents">↑ Contents</a></div>
+  <nav class="section-nav" aria-label="Adjacent chapters"><a href="#chapter-15"><span>Previous chapter</span>Energy confinement time</a><a href="#literature"><span>Further reading</span>Literature</a></nav>
 </section>
 <section class="appendix" id="literature">
   <h2>Literature</h2><p>Initial reading list; passage-level references remain to be verified against specific editions.</p>
@@ -246,9 +273,10 @@
   <h2>Reproducibility and running the Julia project</h2>
   <p>Open the repository in VSCodium and evaluate <code>main.jl</code> to activate the Julia environment, run the tests and include the simulations. Generated data are stored under <code>data/simulated/</code>.</p>
   <p>For each experiment record equations, assumptions, units, parameters, source function, runnable Julia script, output paths, analytical benchmarks and experimental provenance. Distinguish planned, implemented and validated work. Never link to nonexistent outputs.</p>
-  <details class="resources"><summary>Scripts, solver code, methodology &amp; tests</summary><div class="resource-body"><div class="resource-group"><h4>Project entry points</h4><p><a href="README.md">Repository README</a> · <a href="main.jl">main.jl (Julia entry point)</a> · <a href="Project.toml">Julia environment</a> · <a href="src/JPFusionPhysics.jl">Package entry point</a> · <a href="test/runtests.jl">Complete test suite</a> · <a href="notes/presentation_conventions.md">Presentation conventions</a> · <a href="test/textbook_presentation.py">Page structure checks</a></p></div></div></details>
+  <details class="resources"><summary>Scripts, solver code, methodology &amp; tests</summary><div class="resource-body"><div class="resource-group"><h4>Project entry points</h4><p><a href="README.md">Repository README</a> · <a href="main.jl">main.jl (Julia entry point)</a> · <a href="Project.toml">Julia environment</a> · <a href="src/JPFusionPhysics.jl">Package entry point</a> · <a href="test/runtests.jl">Complete test suite</a> · <a href="notes/presentation_conventions.md">Presentation conventions</a> · <a href="test/textbook_presentation.py">Page structure checks</a> · <a href="test/textbook_reader.test.js">Reader interaction checks</a></p></div></div></details>
   <p><a href="#contents">↑ Contents</a></p>
 </section>
 </div></div></main>
+<script src="laboratory/assets/reader.js"></script>
 </body>
 </html>

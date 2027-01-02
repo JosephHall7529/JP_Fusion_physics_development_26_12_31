@@ -37,7 +37,7 @@ class Page(HTMLParser):
             self.ids[attr["id"]] += 1
             if tag in {"input", "select", "button", "output"}:
                 self.controls.add(attr["id"])
-        for key in ("href", "src"):
+        for key in ("href", "src", "data-frame-src"):
             if key in attr:
                 self.urls.append(attr[key])
 
@@ -79,6 +79,16 @@ def main():
     assert set(f"chapter-{i}" for i in range(1, 17)) <= set(index.ids)
     chapters = re.findall(r'<section class="chapter" id="chapter-(\d+)">(.*?)</section>', index.text, flags=re.S)
     assert len(chapters) == 16 and all("<math " in body for _, body in chapters)
+    inline_figures = re.findall(r'data-frame-src="([^"]+)" data-frame-title="([^"]+)"', index.text)
+    assert len(inline_figures) >= 9, "existing activities should retain their in-flow figures"
+    from html import unescape
+    from urllib.parse import parse_qs
+    for url, title in inline_figures:
+        query = parse_qs(urlsplit(unescape(url)).query)
+        assert title and query.get("embed") == ["1"] and query.get("focus"), url
+    assert "reader.js" in index.text
+    for page in list(pages.values())[1:]:
+        assert "figure-embed.js" in page.text, page.path
     expected = {
         "toroidal_orbit.html": {"r", "n", "az", "p", "play", "restart"},
         "full_orbit.html": {"mode-reduced", "mode-full", "stream", "edrift", "grad", "curv", "progress", "play", "restart", "ablation", "flat-axis"},

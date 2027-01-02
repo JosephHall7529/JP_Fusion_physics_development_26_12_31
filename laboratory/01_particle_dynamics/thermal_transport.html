@@ -110,4 +110,4 @@ $("play").onclick=()=>{if(timer){stop();return}if(+$("time").value>=+$("time").m
 $("load").onchange=async()=>{try{const file=$("load").files[0];if(file){install(JSON.parse(await file.text()));$("loadError").textContent=""}}catch(e){$("loadError").textContent=e.message}};
 $("reset").onclick=()=>{install(window.thermalExample);$("load").value="";$("loadError").textContent=""};
 install(data);
-</script></body></html>
+</script><script src="../assets/figure-embed.js"></script></body></html>

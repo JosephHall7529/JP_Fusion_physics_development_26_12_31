@@ -11,3 +11,11 @@ The root index is the reading path from particle dynamics to experimentally meas
 The presentation layer must not alter numerical models; Julia remains the main numerical solver. Browser code is for rendering, interaction and lightweight model verification or diagnostic calculation.
 
 Run `python test/textbook_presentation.py` to check equations, local links/anchors, chapter coverage and retained controls. Run `node --test test/orbit_laboratory.test.js test/thermal_analysis.js` for playback and numerical diagnostic regressions. Visual/browser checks are separate from these static checks.
+
+## Chapter reader and interactive figures
+
+The index is now a book overview and anchor-addressable chapter reader. The original chapters remain in the HTML, so direct links and no-JavaScript reading continue to work. A chapter begins with a physical question and conceptual prose, places selected equations in the line of argument, and uses an interactive figure to investigate a particular consequence. End with the physical takeaway and a named link to the next chapter.
+
+Use the existing laboratory with an `embed=1&focus=...` query in a chapter figure; do not copy solvers into the textbook. `reader.js` loads inline figures lazily and resizes them using messages from the known frame window; `figure-embed.js` hides unrelated plots and presentation controls in embedded mode only. Standalone laboratories retain all plots, data loading, controls and source links. Focused figures are intentionally more selective than the standalone experiments. Provide a direct full-lab link as a fallback. No external assets or web server are required.
+
+For regression checks run `python test/textbook_presentation.py` and `node --test test/textbook_reader.test.js test/orbit_laboratory.test.js test/thermal_analysis.js`. The reader tests exercise navigation, lazy mounting and frame messaging in a lightweight harness; visual browser verification remains separate.
