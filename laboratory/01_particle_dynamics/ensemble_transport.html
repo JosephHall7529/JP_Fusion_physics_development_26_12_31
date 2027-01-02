@@ -8,7 +8,7 @@ main{max-width:1300px;padding:24px;margin:auto}a{color:#09688e}h1{font-size:clam
 .card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0}
 label{display:block;font-weight:650}input[type=range],select{width:100%;accent-color:var(--teal)}select,button,input[type=file]{font:inherit}select,button{padding:7px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink)}button{cursor:pointer}canvas{width:100%;height:auto;display:block;background:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stat{padding:12px;background:white;border:1px solid var(--line);border-radius:10px}.stat b{font-size:1.25rem;display:block;font-variant-numeric:tabular-nums}.warning{border-left:4px solid #b47709;padding:10px 14px;background:#fff8e6}ul{margin:4px 0;padding-left:22px}
 @media(max-width:700px){main{padding:12px}.grid,.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
-</style></head>
+h2[id]{scroll-margin-top:16px}</style></head>
 <body><main><a href="../../index.HTML">← Fusion physics textbook</a>
 <h1>From banana orbits to radial diffusion</h1>
 <p>Explore the same simulated particle ensemble in toroidal and straightened geometry, then examine whether its radial variance indicates irreversible transport.</p>
@@ -19,15 +19,15 @@ label{display:block;font-weight:650}input[type=range],select{width:100%;accent-c
 <div class="card"><label for="time">Trajectory time <span id="timeLabel"></span></label><input id="time" type="range" min="0" step="1"><button id="play">Play</button><p class="muted">Time shown in normalized units; τ<sub>b</sub> = qR/(v√ε), an inverse bounce frequency.</p></div>
 <div class="card"><label for="angle">Toroidal view angle</label><input id="angle" type="range" min="0" max="360" value="35" step="1"><p class="muted">0°–360°: full rotation of the view only.</p></div>
 </div>
-<div class="grid"><div class="card"><h2>3D tokamak · sampled guiding centres</h2><canvas id="torus" width="600" height="340" aria-label="Projected torus with sampled trajectories"></canvas></div>
-<div class="card"><h2>Unwrapped torus · R₀φ versus Z</h2><canvas id="linear" width="600" height="340" aria-label="Straightened torus showing the same trajectories"></canvas><p class="muted">Seam at 0/2π; trajectories never connect across this seam. Colors identify the same particles.</p></div></div>
-<div class="card"><h2>Fit window</h2><div class="controls">
+<div class="grid"><div class="card"><h2 id="figure-torus">3D tokamak · sampled guiding centres</h2><canvas id="torus" width="600" height="340" aria-label="Projected torus with sampled trajectories"></canvas></div>
+<div class="card"><h2 id="figure-unwrapped">Unwrapped torus · R₀φ versus Z</h2><canvas id="linear" width="600" height="340" aria-label="Straightened torus showing the same trajectories"></canvas><p class="muted">Seam at 0/2π; trajectories never connect across this seam. Colors identify the same particles.</p></div></div>
+<div class="card"><h2 id="figure-fit-window">Fit window</h2><div class="controls">
 <div><label for="start">Start <span id="startLabel"></span></label><input id="start" type="range" min="0" step="1"></div>
 <div><label for="end">End <span id="endLabel"></span></label><input id="end" type="range" min="0" step="1"></div>
 <div><p class="muted">Fit the centered variance with a free intercept. The default is the final half of available time. At least six samples are recommended.</p></div></div></div>
-<div class="stats" id="stats"></div><div class="warning" id="warn"></div>
-<div class="grid"><div class="card"><h2>Radial displacement moments</h2><canvas id="moments" width="600" height="340" aria-label="Centered variance, MSD and linear fit"></canvas><p class="muted"><span style="color:#007f83">━ Centered variance</span> · <span style="color:#777">━ MSD</span> · <span style="color:#d27811">━ Fit</span></p></div>
-<div class="card"><h2>Collisionality scan · last half of each run</h2><canvas id="sweep" width="600" height="340" aria-label="Diffusion coefficients with batch standard error"></canvas><p class="muted">Signed finite-time slopes; categorical spacing on ν*. Error bars ±1 batch SE, not convergence bounds. Orange denotes a screening warning.</p></div></div>
+<h2 id="figure-fit-summary">Transport fit diagnostics</h2><div class="stats" id="stats"></div><div class="warning" id="warn"></div>
+<div class="grid"><div class="card"><h2 id="figure-radial-moments">Radial displacement moments</h2><canvas id="moments" width="600" height="340" aria-label="Centered variance, MSD and linear fit"></canvas><p class="muted"><span style="color:#007f83">━ Centered variance</span> · <span style="color:#777">━ MSD</span> · <span style="color:#d27811">━ Fit</span></p></div>
+<div class="card"><h2 id="figure-collisionality">Collisionality scan · last half of each run</h2><canvas id="sweep" width="600" height="340" aria-label="Diffusion coefficients with batch standard error"></canvas><p class="muted">Signed finite-time slopes; categorical spacing on ν*. Error bars ±1 batch SE, not convergence bounds. Orange denotes a screening warning.</p></div></div>
 <p class="muted">These are monoenergetic test-particle measurements, not thermal diffusivity or global confinement time. A guiding-centre collision operator does not include classical gyrophase displacement.</p>
 <p><a href="../../src/CollisionalEnsemble.jl">Julia solver</a> · <a href="../../scripts/simulations/04_neoclassical_ensemble.jl">Run the sweep</a> · <a href="../../scripts/verification/reference_ensemble.py">Independent reference generator</a> · <a href="../../notes/neoclassical_ensemble_methodology.md">Methods and limits</a></p>
 </main><script src="ensemble_example.js"></script><script src="ensemble_analysis.js"></script><script>
