@@ -1,13 +1,17 @@
-include(joinpath(@__DIR__,"..","..","src","TokamakField.jl"))
-include(joinpath(@__DIR__,"..","..","src","CollisionalEnsemble.jl"))
-using .TokamakField,.CollisionalEnsemble
+# Load each solver once per Julia session; qualify its API to avoid conflicting exports.
+if !isdefined(@__MODULE__, :TokamakField)
+    include(joinpath(@__DIR__,"..","..","src","TokamakField.jl"))
+end
+if !isdefined(@__MODULE__, :CollisionalEnsemble)
+    include(joinpath(@__DIR__,"..","..","src","CollisionalEnsemble.jl"))
+end
 
 # Normalised units: edit in VSCodium; this deliberately modest run screens, not validates, the regimes.
 R0=3.; a=1.; B0=1.; r0=.5; q0=1.; qa=3.; speed=.025
 N=256; h=.5; n=4000; stride=40; seed=42; batches=8; ntracks=12
 parallel=true; mirror=true; gradB=true; curvature=true
-B=tokamak_field(R0,a,B0,q0,qa)
-q_safety=safety_factor(r0,a,q0,qa); epsilon=r0/R0
+B=TokamakField.tokamak_field(R0,a,B0,q0,qa)
+q_safety=TokamakField.safety_factor(r0,a,q0,qa); epsilon=r0/R0
 nu_stars=[0.,.01,.1,1.,10.,30.]
 out=joinpath(@__DIR__,"..","..","data","simulated","neoclassical"); mkpath(out)
 
@@ -26,9 +30,9 @@ open(joinpath(out,"coefficients.csv"),"w") do io
         nu=nu_star*epsilon^1.5*speed/(q_safety*R0)
         hj=nu==0 ? h : min(h,.05/nu)
         println("Collisionality ",j,"/",length(nu_stars),": ",nu_star,"; ",Threads.nthreads()," threads")
-        s=ensemble(B;R0=R0,a=a,N=N,speed=speed,r0=r0,h=hj,n=ceil(Int,n*h/hj),stride=stride,
+        s=CollisionalEnsemble.ensemble(B;R0=R0,a=a,N=N,speed=speed,r0=r0,h=hj,n=ceil(Int,n*h/hj),stride=stride,
             nu=nu,seed=seed,batches=batches,ntracks=ntracks,parallel=parallel,mirror=mirror,gradB=gradB,curvature=curvature)
-        fit=length(s.t)>=11 ? transport_diagnostics(s,s.t[end]/2,s.t[end];nu=nu,epsilon=epsilon,q_safety=q_safety,R0=R0,speed=speed,r0=r0,a=a) : nothing
+        fit=length(s.t)>=11 ? CollisionalEnsemble.transport_diagnostics(s,s.t[end]/2,s.t[end];nu=nu,epsilon=epsilon,q_safety=q_safety,R0=R0,speed=speed,r0=r0,a=a) : nothing
         base=[nu_star,nu]
         metrics=fit===nothing ? fill("",11) : [fit.D,fit.D_se,fit.V,fit.R2,fit.early_D,fit.late_D,fit.tmin,fit.tmax,fit.bounce_scales,fit.detrapping_scales,fit.local_ratio]
         println(io,join(vcat(base,metrics,[s.energy_error,s.first_exit_time,s.n_exited,fit===nothing ? "insufficient samples" : join(fit.warnings,"; ")]),","))
