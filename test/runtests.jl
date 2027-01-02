@@ -17,6 +17,7 @@ using JPFusionPhysics: Particles, ToroidalGeometry, FullOrbit, GuidingCentre,
     include("linear_waves.jl")
     include("linear_mhd.jl")
     include("reduced_instabilities.jl")
+    include("ntm.jl")
     include("session_namespace.jl")
 end
 
