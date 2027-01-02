@@ -1,5 +1,28 @@
 # JP_Fusion_physics_development_26_12_31
 
+## Run the complete project
+
+Open [main.jl](main.jl) in VSCodium and evaluate the file from top to bottom,
+or run this from the Julia prompt in the repository root:
+
+```julia
+include("main.jl")
+```
+
+The runner activates and instantiates the project using its own file location,
+executes the complete Julia test suite, then includes the five numbered
+simulation scripts in order. A failing test stops the full run. Each stage is
+timed and the results are saved under `data/simulated/` (existing generated
+files with the same names are replaced). The ensemble sweeps can take
+considerably longer than the single-particle experiments. Set the individual
+`run_*` flags in `main.jl` to skip stages or run only the tests. Keep tests
+enabled for a full verification run.
+
+The results of each completed experiment are retained in `main_results`,
+for example `main_results[:full_orbit].solution` or
+`main_results[:thermal_ensemble].dataset`. The scripts still expose their
+ordinary variables in the REPL; later scripts reuse many of those names.
+
 ## Running the Julia simulations in VSCodium
 
 Open a script in `scripts/simulations/` and evaluate it from top to bottom in the Julia REPL. The scripts intentionally expose the editable parameters and results at top level. They load a solver module only if it is not already defined in the current evaluation module, and use module-qualified names (for example `FullOrbit.toroidal_field`) rather than importing all exports into `Main`. This avoids ambiguous bindings when several experiments are evaluated in one Julia session.
